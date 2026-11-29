@@ -1114,3 +1114,23 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   .exercise-card .last-sets{flex-flow:row wrap!important;}
   .exercise-card .last-set-chip{font-size:10px!important;padding:4px 5px!important;}
 }
+
+/* Son düzenleme: önceki set rozetleri tam kart genişliğinde üç sütun,
+   program kartları sıkı aralıklı ve egzersiz kütüphanesi kas gruplu. */
+.exercise-card .exercise-history-chips{grid-column:1/-1;min-width:0;width:100%;}
+.exercise-card .exercise-history-chips .last-sets{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;width:100%!important;overflow:visible!important;}
+.exercise-card .exercise-history-chips .last-set-chip{display:flex!important;align-items:center;justify-content:center;min-width:0!important;width:100%!important;max-width:none!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center;font-size:clamp(8px,2.2vw,10px)!important;line-height:1.1!important;padding:4px 3px!important;}
+.program-list{gap:5px!important;row-gap:5px!important;}
+.program-row{margin:0!important;}
+.library-add{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.65fr);gap:8px;}
+.library-add button{grid-column:1/-1;width:100%;}
+.library-category{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:8px;margin-top:8px;}
+.library-category label{font-size:12px;font-weight:750;color:#60748a;}
+.library-category select{min-height:36px;padding:7px 9px;font-size:13px;}
+@media(max-width:680px){
+ .exercise-card .exercise-history-chips{grid-column:1/-1!important;}
+ .exercise-card .exercise-history-chips .last-sets{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;}
+ .exercise-card .exercise-history-chips .last-set-chip{font-size:8px!important;padding:4px 2px!important;}
+ .program-list{gap:5px!important;row-gap:5px!important;}
+ .library-add{grid-template-columns:minmax(0,1fr) 118px;}
+}
