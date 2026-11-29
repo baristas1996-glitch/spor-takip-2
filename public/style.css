@@ -1224,3 +1224,30 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 .exercise-card .exercise-info>b{display:block!important;overflow-wrap:anywhere!important;}
 .program-actions button[data-a="load"]{display:none!important;}
 @media(max-width:680px){.exercise-card .exercise-left{grid-template-columns:88px minmax(0,1fr)!important;gap:10px!important;}.exercise-card .exercise-category-label{width:88px!important;min-width:88px!important;max-width:88px!important;flex-basis:88px!important;min-height:52px!important;font-size:11px!important;padding:6px 5px!important;}}
+
+/* Son arayuz duzeltmeleri: eylem butonlari basliktan ayrilsin, gecmis setler kategori altinda yatay dursun. */
+.exercise-card{position:relative!important;}
+.exercise-card .exercise-actions{position:absolute!important;top:14px!important;right:14px!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;z-index:3!important;}
+.exercise-card .exercise-actions .exercise-toggle{display:none!important;}
+.exercise-card .exercise-actions .exercise-delete{margin:0!important;}
+.exercise-card .exercise-left{display:grid!important;grid-template-columns:88px minmax(0,1fr)!important;align-items:start!important;gap:8px 10px!important;padding-right:116px!important;}
+.exercise-card .exercise-info{grid-column:2!important;grid-row:1!important;min-width:0!important;}
+.exercise-card .exercise-info>b{padding-right:0!important;overflow-wrap:anywhere!important;}
+.exercise-card .exercise-history-chips{grid-column:1/-1!important;grid-row:2!important;width:100%!important;min-width:0!important;margin:0!important;}
+.exercise-card .exercise-history-chips .last-sets{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;width:100%!important;}
+.exercise-card .exercise-history-chips .last-set-chip{width:auto!important;max-width:100%!important;white-space:nowrap!important;font-size:11px!important;padding:5px 8px!important;}
+.exercise-card.is-collapsed .exercise-left{padding-right:116px!important;}
+.exercise-card.is-collapsed .last-date,
+.exercise-card.is-collapsed .exercise-history-chips,
+.exercise-card.is-collapsed .machine-settings-display{display:none!important;}
+.exercise-card.is-collapsed .exercise-actions .exercise-toggle{display:inline-flex!important;position:static!important;white-space:nowrap!important;padding:7px 12px!important;font-size:12px!important;}
+.exercise-card.is-collapsed .exercise-actions .exercise-delete{display:inline-flex!important;white-space:nowrap!important;padding:7px 12px!important;font-size:12px!important;}
+.exercise-card.is-collapsed .exercise-entry{display:none!important;}
+@media(max-width:680px){
+ .exercise-card .exercise-actions{top:12px!important;right:12px!important;gap:6px!important;}
+ .exercise-card .exercise-actions .exercise-delete{padding:6px 9px!important;font-size:11px!important;}
+ .exercise-card.is-collapsed .exercise-actions .exercise-toggle{padding:6px 9px!important;font-size:11px!important;}
+ .exercise-card .exercise-left{grid-template-columns:88px minmax(0,1fr)!important;gap:7px 10px!important;padding-right:112px!important;}
+ .exercise-card .exercise-info>b{font-size:15px!important;line-height:1.15!important;}
+ .exercise-card .exercise-history-chips .last-set-chip{font-size:10px!important;padding:4px 6px!important;}
+}
