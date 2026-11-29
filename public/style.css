@@ -1198,3 +1198,21 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 .auth-lock-card .sub{margin:0 auto 24px;max-width:460px;line-height:1.6}
 .auth-lock-card button{min-width:min(100%,260px)}
 .auth-lock-card .muted{margin:18px 0 0;font-size:13px}
+
+/* Baslik tutarliligi: Ana Sayfa basligi Programlar ve diger sayfa basliklariyla ayni */
+.home-intro h1{
+  margin:0 0 2px!important;
+  font-size:36px!important;
+  font-weight:850!important;
+  line-height:1.08!important;
+  letter-spacing:-1.2px!important;
+  color:#081a34!important;
+}
+@media(max-width:680px){
+  .home-intro h1{
+    font-size:24px!important;
+    font-weight:850!important;
+    line-height:1.08!important;
+    letter-spacing:-.6px!important;
+  }
+}
