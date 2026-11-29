@@ -1134,3 +1134,26 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
  .program-list{gap:5px!important;row-gap:5px!important;}
  .library-add{grid-template-columns:minmax(0,1fr) 118px;}
 }
+
+/* Son antrenman kartinin altinda onceki set bilgileri */
+.home-last-exercises{display:grid;gap:7px;margin-top:12px;padding-top:11px;border-top:1px solid #e4ebf2;}
+.home-last-exercise{display:grid;grid-template-columns:minmax(92px,.8fr) minmax(0,2fr);align-items:center;gap:8px;min-width:0;}
+.home-last-exercise>b{font-size:11px;line-height:1.2;color:#30465f;overflow-wrap:anywhere;}
+.home-last-set-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-width:0;}
+.home-last-set-grid>span{display:flex;align-items:center;justify-content:center;min-width:0;padding:5px 3px;border:1px solid #d4dfeb;border-radius:999px;background:#edf3f9;color:#20364f;font-size:10px;font-weight:800;line-height:1.1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.library-group{border-top:1px solid #e5ebf2;padding:0;margin:0;}
+.library-group>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 3px;cursor:pointer;list-style:none;font-weight:800;color:#142b45;}
+.library-group>summary::-webkit-details-marker{display:none;}
+.library-group>summary:after{content:'＋';color:#079b91;font-size:20px;font-weight:700;}
+.library-group[open]>summary:after{content:'−';}
+.library-group>summary small{margin-left:auto;color:#718196;font-size:11px;font-weight:650;}
+.library-group-items{padding:0 0 8px 10px;}
+.library-group-items .library-exercise{padding:10px 0;border-top:1px solid #eef2f6;}
+.library-group-items .library-exercise:first-child{border-top:0;}
+@media(max-width:680px){
+ .home-last-exercises{gap:6px;margin-top:10px;padding-top:9px;}
+ .home-last-exercise{grid-template-columns:minmax(76px,.72fr) minmax(0,2fr);gap:5px;}
+ .home-last-exercise>b{font-size:9px;}
+ .home-last-set-grid{gap:3px;}
+ .home-last-set-grid>span{font-size:8px;padding:5px 1px;}
+}
