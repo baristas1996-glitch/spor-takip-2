@@ -587,3 +587,78 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
     box-shadow:0 0 13px rgba(0,202,190,.27) !important;
   }
 }
+
+/* === Ana Sayfa: dikey mobil gösterge paneli === */
+.home-intro{display:flex;align-items:center;gap:12px;margin:2px 0 18px}
+.home-intro-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;color:#079b91}
+.home-intro-icon svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.home-intro h1{margin:0;color:#081a34;font-size:25px;line-height:1.08;letter-spacing:-.65px}
+.home-intro p{margin:4px 0 0;color:#263b55;font-size:13px;line-height:1.25}
+.home-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:14px}
+.home-metric{min-width:0;min-height:94px;display:flex;align-items:center;gap:9px;padding:12px 10px;border:1px solid #d5dfec;border-radius:17px;background:linear-gradient(145deg,#fff,#f7faff);box-shadow:0 4px 12px rgba(15,43,73,.07)}
+.home-metric-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;color:#08a897}
+.home-metric-icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.home-metric-copy{min-width:0;display:flex;flex-direction:column;gap:5px}
+.home-metric-copy small{font-size:10px;line-height:1.15;font-weight:750;color:#182d49}
+.home-metric-copy strong{font-size:22px;line-height:1;font-weight:850;letter-spacing:-.6px;color:#091c37;overflow-wrap:anywhere}
+.home-latest{margin:0 0 14px;padding:15px 14px;border-radius:18px}
+.home-section-title{display:flex;align-items:center;gap:10px;min-width:0}
+.home-section-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:2px solid #0ba999;border-radius:50%;color:#079d92;font-size:28px;line-height:1}
+.home-section-title h2{margin:0;color:#0b1d37;font-size:19px;line-height:1.1}
+.home-section-title small{display:block;margin-top:4px;color:#30445e;font-size:13px}
+.home-open-latest{margin-left:auto;width:32px;height:32px;border:0;background:transparent!important;color:#0a1d37!important;box-shadow:none!important;font-size:32px;line-height:1}
+.home-latest-stats{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:15px;padding-top:12px;border-top:1px solid #e1e8f1}
+.home-latest-stats>div{min-width:0;display:flex;align-items:center;gap:5px;color:#172c48;font-size:11px;white-space:nowrap}
+.home-latest-stats b{font-size:14px;color:#091d39}
+.home-latest-stats>i{width:1px;height:30px;flex:0 0 1px;background:#c8d5e4}
+.home-inline-icon{width:23px;height:23px;display:grid;place-items:center;color:#0aa895;font-size:20px;font-weight:800}
+.home-inline-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.home-graph{margin:0;padding:15px 13px 12px;border-radius:18px}
+.home-graph-heading{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.home-graph-icon{width:36px;height:36px;display:grid;place-items:center;color:#08a895}
+.home-graph-icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.home-graph-heading h2{margin:0;font-size:19px;color:#0b1d37}
+.home-chart-caption{margin:0 0 4px 46px;color:#53677f;font-size:11px;font-weight:700}
+.home-graph .chart-wrap{margin-top:4px;padding:7px 5px;border:0;background:transparent;box-shadow:none}
+.home-graph .chart-axis{min-width:0;width:100%;aspect-ratio:300/190}
+.home-graph .movement-records{display:none}
+@media(max-width:680px) and (orientation:portrait){
+ .topbar{height:82px!important;min-height:82px!important;padding:8px 10px!important;gap:6px!important;background:linear-gradient(112deg,#061a2d 0%,#0a2b46 70%,#071d35 100%)!important}
+ .mobile-brand{gap:7px!important;min-width:0!important}
+ .mobile-brand-icon{width:39px!important;height:39px!important;flex:0 0 39px!important;transform:rotate(-34deg);color:#20d5cb!important}
+ .mobile-brand-icon svg{width:39px!important;height:39px!important}
+ .mobile-brand-name{font-size:16px!important;letter-spacing:-.5px!important}
+ .mobile-brand-copy small{font-size:9px!important}
+ .cloud-pill{max-width:119px!important;padding:7px 7px!important;font-size:9px!important}
+ .account-button{width:34px!important;height:34px!important;flex-basis:34px!important}
+ main{padding:15px 12px 22px!important}
+ .home-intro{gap:9px;margin:0 0 13px}
+ .home-intro-icon{width:39px;height:39px;flex-basis:39px}
+ .home-intro-icon svg{width:37px;height:37px}
+ .home-intro h1{font-size:23px}
+ .home-intro p{font-size:11px}
+ .home-metrics{gap:7px;margin-bottom:11px}
+ .home-metric{min-height:82px;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:9px 8px;border-radius:14px}
+ .home-metric-icon{width:27px;height:27px;flex-basis:27px}
+ .home-metric-icon svg{width:27px;height:27px}
+ .home-metric-copy{gap:3px}
+ .home-metric-copy small{font-size:9px;white-space:normal}
+ .home-metric-copy strong{font-size:19px}
+ .home-latest{padding:12px 11px;margin-bottom:11px}
+ .home-section-icon{width:34px;height:34px;flex-basis:34px;font-size:24px}
+ .home-section-title h2{font-size:17px}
+ .home-section-title small{font-size:12px}
+ .home-latest-stats{gap:5px;margin-top:11px;padding-top:10px}
+ .home-latest-stats>div{gap:3px;font-size:9px}
+ .home-latest-stats b{font-size:12px}
+ .home-inline-icon{width:19px;height:19px;font-size:17px}
+ .home-inline-icon svg{width:19px;height:19px}
+ .home-latest-stats>i{height:25px}
+ .home-graph{padding:12px 9px 9px}
+ .home-graph-heading{gap:7px}
+ .home-graph-heading h2{font-size:17px}
+ .home-graph-icon{width:31px;height:31px}
+ .home-graph-icon svg{width:30px;height:30px}
+ .home-chart-caption{margin-left:38px;font-size:10px}
+ .home-graph .chart-axis{min-width:0!important}
+}
