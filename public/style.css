@@ -1273,3 +1273,74 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 .exercise-card.is-collapsed .exercise-actions .exercise-delete{display:none!important;}
 .exercise-card.is-collapsed .exercise-actions .exercise-toggle{display:inline-flex!important;}
 @media(max-width:680px){.exercise-card .exercise-left{grid-template-columns:88px minmax(0,1fr)!important;padding-right:88px!important;}.exercise-card .exercise-info>b{font-size:16px!important;overflow-wrap:normal!important;word-break:normal!important;}}
+
+/* iPhone: program oluşturma penceresinde kategoriler ve hareketler rahatça kaydırılsın. */
+@media (max-width: 680px) {
+  .backdrop { align-items: center !important; padding: 12px !important; }
+  .modal {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-height: 86dvh !important;
+    overflow: hidden !important;
+    padding: 18px !important;
+  }
+  .modal > h2,
+  .modal > .field,
+  .modal > .modal-actions { flex: 0 0 auto !important; }
+  .modal .program-pick-groups {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-height: 160px !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    touch-action: pan-y !important;
+    padding: 2px 2px 12px !important;
+  }
+  .modal .program-pick-group { flex: 0 0 auto !important; min-height: 54px !important; }
+  .modal .program-pick-group > summary { min-height: 54px !important; }
+  .modal .program-pick-items { overflow: visible !important; }
+}
+
+/* Hareket adları kelime ortasından bölünmesin; alan yetmezse doğal satıra geçsin. */
+.exercise-card .exercise-left {
+  grid-template-columns: 88px minmax(0, 1fr) !important;
+  padding-right: 0 !important;
+  min-width: 0 !important;
+}
+.exercise-card .exercise-info { min-width: 0 !important; padding-right: 0 !important; }
+.exercise-card .exercise-info > b {
+  display: block !important;
+  white-space: normal !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+  max-width: 100% !important;
+  line-height: 1.18 !important;
+}
+.exercise-card .exercise-actions { right: 12px !important; top: 12px !important; }
+.exercise-card .exercise-info .last-date { white-space: normal !important; }
+
+/* Önceki antrenman setleri kart içinde yan yana; yer kalmazsa sonraki satıra geçsin. */
+.exercise-card .exercise-history-chips { display: flex !important; flex-direction: column !important; align-items: flex-start !important; width: 100% !important; min-width: 0 !important; }
+.exercise-card .exercise-history-chips .last-sets {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+.exercise-card .exercise-history-chips .last-set-chip {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+}
