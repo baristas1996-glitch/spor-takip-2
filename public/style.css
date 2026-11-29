@@ -838,3 +838,29 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
  .home-workout-field label{font-size:11px}
  .home-workout-field select,.home-workout-field input{font-size:11px;padding:0 6px}
 }
+
+
+/* Follow-up mobile alignment refinements */
+.home-workout-controls{box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);padding:14px 12px;gap:10px}
+.home-workout-field{min-width:0;max-width:100%;justify-content:center}
+.home-workout-field>div{min-width:0;width:100%;max-width:100%}
+.home-workout-field select,.home-workout-field input{box-sizing:border-box;max-width:100%;min-width:0;text-align:center}
+.home-workout-icon{align-self:center}
+.home-workout-hint{display:none}
+.home-section-title>div{min-width:0}
+.home-section-title .latest-date,.home-section-title .latest-program{display:block;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.home-section-title .latest-program{margin-top:2px;font-weight:650;color:#30445e}
+.account-button{display:flex;align-items:center;justify-content:center;padding:0;line-height:0;overflow:hidden}
+.account-button svg{display:block;width:25px;height:25px;flex:0 0 25px;margin:auto}
+@media(max-width:520px){
+ main{padding-left:16px;padding-right:16px}
+ .home-workout-controls{grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:8px;padding:13px 10px}
+ .home-workout-field{flex-direction:column;gap:5px;text-align:center}
+ .home-workout-icon{width:28px;height:28px;flex-basis:28px}
+ .home-workout-icon svg{width:27px;height:27px}
+ .home-workout-field label{text-align:center;font-size:12px}
+ .home-workout-field select,.home-workout-field input{height:42px;padding:0 5px;font-size:12px}
+ .home-workout-divider{height:78px;align-self:center}
+ .home-section-title{align-items:flex-start}
+ .home-section-title .latest-date,.home-section-title .latest-program{font-size:12px}
+}
