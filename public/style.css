@@ -1033,3 +1033,30 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   .last-date-icon{display:inline-flex !important;align-items:center !important;justify-content:center !important;width:18px !important;height:18px !important;flex:0 0 18px !important;line-height:1 !important;}
   .last-date-icon svg{display:block !important;width:18px !important;height:18px !important;}
 }
+
+/* Son düzenleme: tüm set satırları tam genişlikte; set ekle düğmesi alta alınır. */
+@media(max-width:680px) and (orientation:portrait){
+  .exercise-entry{
+    display:flex !important;flex-direction:column !important;align-items:stretch !important;
+    width:100% !important;min-width:0 !important;gap:3px !important;
+  }
+  .exercise-table-head,.exercise-entry .set{
+    display:grid !important;width:100% !important;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) !important;
+    gap:6px !important;min-width:0 !important;
+  }
+  .exercise-entry .set{margin:3px 0 !important;}
+  .exercise-entry .set input{width:100% !important;min-width:0 !important;max-width:100% !important;}
+  .add-set-button{
+    display:block !important;align-self:flex-end !important;width:auto !important;min-width:92px !important;
+    margin:5px 0 0 !important;padding:7px 10px !important;white-space:nowrap !important;font-size:11px !important;
+  }
+  .program-row{
+    display:grid !important;grid-template-columns:36px minmax(0,1fr) 76px !important;
+    grid-template-rows:auto auto !important;align-items:center !important;gap:7px 9px !important;
+  }
+  .program-mark{grid-column:1;grid-row:1 / span 2;}
+  .program-info{grid-column:2;grid-row:1 / span 2;min-width:0 !important;}
+  .program-info p{display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical !important;white-space:normal !important;overflow:hidden !important;text-overflow:ellipsis !important;line-height:1.35 !important;max-width:100% !important;}
+  .program-actions{grid-column:3;grid-row:1 / span 2;display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:7px !important;width:76px !important;}
+  .program-actions button{width:100% !important;min-width:0 !important;font-size:10px !important;padding:7px 5px !important;white-space:nowrap !important;}
+}
