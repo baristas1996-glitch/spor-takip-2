@@ -982,3 +982,23 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   .exercise-table-head{margin:0 0 1px !important;line-height:1.05 !important;}
   .add-set-button{width:72px !important;padding:7px 3px !important;margin-bottom:2px !important;}
 }
+
+/* 29 Kasım mobil son rötuşları */
+@media(max-width:680px) and (orientation:portrait){
+  /* Hareketin önceki set değerleri tek satırda; çok sayıda değer varsa yatay kaydırılır. */
+  .exercise-left{display:grid !important;grid-template-columns:42px minmax(0,1fr) !important;align-items:start !important;gap:8px !important;min-width:0 !important;}
+  .exercise-info{min-width:0 !important;width:100% !important;}
+  .last-sets{display:flex !important;flex-flow:row nowrap !important;align-items:center !important;gap:4px !important;width:100% !important;max-width:100% !important;overflow-x:auto !important;overflow-y:hidden !important;white-space:nowrap !important;scrollbar-width:none !important;padding-bottom:2px !important;}
+  .last-sets::-webkit-scrollbar{display:none !important;}
+  .last-set-chip{display:inline-flex !important;flex:0 0 auto !important;white-space:nowrap !important;font-size:10px !important;padding:3px 5px !important;letter-spacing:-.2px !important;}
+  /* Tarih metni iPhone tarih alanının dikey merkezinde. */
+  .home-workout-field input[type=date]{height:48px !important;min-height:48px !important;padding:0 4px !important;line-height:48px !important;text-align:center !important;}
+  .home-workout-field input[type=date]::-webkit-date-and-time-value{display:inline-flex !important;align-items:center !important;justify-content:center !important;height:48px !important;line-height:48px !important;margin:0 auto !important;padding:0 !important;text-align:center !important;}
+  /* Başlık metnini sabit tut; bulut durumuna göre çizgi/metin kaymasın. */
+  .mobile-brand{display:flex !important;align-items:center !important;gap:8px !important;flex:1 1 auto !important;min-width:0 !important;max-width:calc(100% - 174px) !important;padding:0 !important;margin:0 !important;position:static !important;overflow:visible !important;}
+  .mobile-brand::after{content:none !important;display:none !important;}
+  .mobile-brand-copy{display:flex !important;flex-direction:column !important;align-items:flex-start !important;justify-content:center !important;gap:2px !important;min-width:0 !important;max-width:100% !important;overflow:visible !important;}
+  .mobile-brand-copy small{display:block !important;visibility:visible !important;opacity:1 !important;white-space:nowrap !important;overflow:visible !important;text-overflow:clip !important;line-height:1.1 !important;margin:0 !important;}
+  /* Alt gezinme çubuğunun altındaki içerik görünmesin; çubuğun arkasında yumuşak blur. */
+  nav.mobile-tabs{background:rgba(6,26,45,.97) !important;backdrop-filter:blur(16px) saturate(115%) !important;-webkit-backdrop-filter:blur(16px) saturate(115%) !important;}
+}
