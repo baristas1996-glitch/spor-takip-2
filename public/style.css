@@ -1440,3 +1440,74 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   width: 100% !important;
   line-height: 1.22 !important;
 }
+
+
+/* Son arayüz düzenlemeleri: tarih etiketi kategori kutusunun altına hizalansın. */
+.exercise-card .exercise-left .exercise-last-date {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  align-self: start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 0 2px !important;
+  padding: 0 !important;
+  line-height: 1.25 !important;
+}
+.exercise-card .exercise-left .exercise-history-chips {
+  grid-column: 1 / -1 !important;
+  grid-row: 3 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+.exercise-card .exercise-info > b {
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+.exercise-card.is-collapsed .exercise-last-date {
+  display: none !important;
+}
+
+/* Geçmiş sekmesi: son üç kayıt görünür; kalanlar isteğe bağlı açılır. */
+.history-section-title {
+  margin: 8px 4px 10px !important;
+  color: #102b47;
+  font-size: 18px;
+}
+.history-weight-card {
+  margin-top: 14px;
+}
+.history-weight-row {
+  padding: 12px 2px;
+  border-bottom: 1px solid #e7edf3;
+}
+.history-weight-row:last-of-type {
+  border-bottom: 0;
+}
+.history-more {
+  margin-top: 10px;
+  border-top: 1px solid #e7edf3;
+}
+.history-more > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 4px 4px;
+  color: #087f79;
+  font-weight: 800;
+  text-align: center;
+}
+.history-more > summary::-webkit-details-marker {
+  display: none;
+}
+.history-more > summary .more-close { display: none; }
+.history-more[open] > summary .more-open { display: none; }
+.history-more[open] > summary .more-close { display: inline; }
+@media(max-width:680px) {
+  .history-table-card { overflow-x: auto; }
+  .history-table-card > .history-section-title { min-width: 0; }
+  .history-weight-card { padding: 16px; }
+  .history-weight-card .card-title { gap: 8px; }
+  .history-weight-card .card-title button { white-space: nowrap; }
+  .exercise-card .exercise-left .exercise-last-date { font-size: 12px !important; }
+}
