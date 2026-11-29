@@ -1344,3 +1344,83 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   max-width: 100% !important;
   white-space: nowrap !important;
 }
+
+/* Son mobil düzen: hareket kartları ilk açılışta kapalı, başlıklar doğal satır kırar. */
+.exercise-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  position: relative !important;
+}
+.exercise-card .exercise-left {
+  grid-column: 1 / -1 !important;
+  display: grid !important;
+  grid-template-columns: 88px minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 8px 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 0 0 0 !important;
+}
+.exercise-card .exercise-info {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+.exercise-card .exercise-info > b {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  hyphens: none !important;
+  line-height: 1.2 !important;
+}
+.exercise-card .exercise-actions {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  z-index: 4 !important;
+}
+.exercise-card .exercise-entry {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.exercise-card.is-collapsed .exercise-entry,
+.exercise-card.is-collapsed .last-date,
+.exercise-card.is-collapsed .exercise-history-chips,
+.exercise-card.is-collapsed .machine-settings-display,
+.exercise-card.is-collapsed .exercise-delete {
+  display: none !important;
+}
+.exercise-card.is-collapsed .exercise-toggle {
+  display: inline-flex !important;
+  white-space: nowrap !important;
+}
+.exercise-card:not(.is-collapsed) .exercise-toggle {
+  display: none !important;
+}
+.exercise-card:not(.is-collapsed) .exercise-delete {
+  display: inline-flex !important;
+}
+.history-movement-number {
+  display: inline-block;
+  min-width: 1.8em;
+  margin-right: 4px;
+  color: #0f9f98;
+  font-weight: 850;
+}
+@media (max-width: 680px) {
+  .exercise-card .exercise-left {
+    grid-template-columns: 88px minmax(0, 1fr) !important;
+    gap: 8px 12px !important;
+  }
+  .exercise-card .exercise-info > b {
+    font-size: 17px !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+}
