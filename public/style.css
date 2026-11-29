@@ -1723,3 +1723,26 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 .last-workout-sets { display:flex; flex-direction:column; gap:6px; }
 .last-workout-sets > div { display:flex; justify-content:space-between; gap:12px; font-size:14px; }
 .last-workout-sets > div span { text-align:right; }
+
+
+/* Son düzeltme: hareket adları ve kategori etiketleri normal yatay yazı akışında. */
+.exercise-card .exercise-info,
+.exercise-card .exercise-info > b,
+.exercise-card .exercise-category-label {
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  direction: ltr !important;
+  unicode-bidi: normal !important;
+}
+.exercise-card .exercise-info > b {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+  hyphens: none !important;
+  text-align: left !important;
+}
+.exercise-card .exercise-category-label {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+}

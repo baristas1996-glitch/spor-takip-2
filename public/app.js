@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+Math.random(),today=()=>new Date().toISOString().slice(0,10),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const EXERCISE_CATEGORIES=['Omuz','Biceps','Triceps','Göğüs','Sırt','Bacak','Karın'];
+const EXERCISE_CATEGORIES=['Omuz','Biceps','Triceps','Göğüs','Sırt','Bacak','Karın'].sort((a,b)=>a.localeCompare(b,'tr'));
 const categoryOptions=(selected='')=>`<option value="">Kategori seç</option>${EXERCISE_CATEGORIES.map(c=>`<option value="${c}" ${selected===c?'selected':''}>${c}</option>`).join('')}`;
 const DEFAULT_EXERCISES=['Bench Press','Incline Dumbbell Press','Chest Fly','Shoulder Press','Lateral Raise','Lat Pulldown','Seated Row','Barbell Row','Biceps Curl','Hammer Curl','Triceps Pushdown','Squat','Leg Press','Leg Curl','Calf Raise','Plank'];
 const cleanExercises=(items=[])=>{const byName=new Map();(Array.isArray(items)?items:[]).forEach(e=>{const name=String(e?.name||'').trim(),key=name.toLocaleLowerCase('tr');if(!name)return;const old=byName.get(key);byName.set(key,old?{...e,...old,...Object.fromEntries(Object.entries(e).filter(([k,v])=>v!==''&&v!=null)),name:old.name||name}:{...e,name})});return [...byName.values()]};
