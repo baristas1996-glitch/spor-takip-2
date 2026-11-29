@@ -1617,3 +1617,56 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
     overflow-wrap: break-word !important;
   }
 }
+
+/* Kesin mobil düzeltme: gizli hareket adları harf harf değil, doğal kelime akışıyla yazılır. */
+.exercise-card .exercise-info,
+.exercise-card .exercise-info > b {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  hyphens: none !important;
+}
+.exercise-card .exercise-info > b {
+  display: block !important;
+  line-height: 1.22 !important;
+  letter-spacing: normal !important;
+}
+.exercise-card .exercise-left {
+  grid-template-columns: 88px minmax(0, 1fr) !important;
+  min-width: 0 !important;
+}
+.exercise-card.is-collapsed .exercise-info > b {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+.exercise-card { scroll-margin-top: 90px !important; scroll-margin-bottom: 130px !important; }
+
+/* Antrenman düzenleme penceresinde egzersiz listesi kendi içinde kaydırılabilsin. */
+@media (max-width: 680px) {
+  .modal:has(#editExercises) {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    max-height: 86dvh !important;
+  }
+  .modal #editExercises {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    touch-action: pan-y !important;
+    padding: 2px 2px 12px !important;
+  }
+  .modal:has(#editExercises) > h2,
+  .modal:has(#editExercises) > .field,
+  .modal:has(#editExercises) > .modal-actions {
+    flex: 0 0 auto !important;
+  }
+}
