@@ -1189,3 +1189,12 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
  .exercise-card.is-collapsed .exercise-delete{grid-column:2!important;grid-row:1!important;}
  .program-actions button[data-a="load"]{width:34px!important;min-width:34px!important;height:32px!important;}
 }
+
+/* Oturum kapalıyken kişisel verileri göstermeyen giriş ekranı */
+.auth-locked{min-height:55vh;display:flex;align-items:center;justify-content:center}
+.auth-lock-card{width:min(100%,620px);margin:24px auto;padding:32px;text-align:center}
+.auth-lock-icon{width:76px;height:76px;margin:0 auto 18px;border-radius:24px;background:rgba(18,180,166,.12);color:#079b91;display:grid;place-items:center;font-size:42px}
+.auth-lock-card h1{margin:0 0 12px;font-size:clamp(24px,5vw,34px)}
+.auth-lock-card .sub{margin:0 auto 24px;max-width:460px;line-height:1.6}
+.auth-lock-card button{min-width:min(100%,260px)}
+.auth-lock-card .muted{margin:18px 0 0;font-size:13px}
