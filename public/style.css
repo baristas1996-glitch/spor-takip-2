@@ -864,3 +864,27 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
  .home-section-title{align-items:flex-start}
  .home-section-title .latest-date,.home-section-title .latest-program{font-size:12px}
 }
+
+/* Gelişim: vücut ağırlığı kayıt alanı */
+.progress-weight-section{margin-top:16px}
+.progress-weight-current{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #e1e8f1}
+.progress-weight-current span{color:#52677f;font-weight:700}
+.progress-weight-current strong{font-size:28px;color:#102b47}
+.progress-weight-current small{color:#718196}
+.progress-weight-chart{margin-top:14px}
+.progress-weight-chart h3,.progress-weight-history h3{margin:0 0 10px;color:#102b47;font-size:16px}
+.progress-weight-history{margin-top:16px}
+.home-section-icon{border:0!important}
+.home-latest-stats>div{align-items:center;line-height:1.2}
+.home-latest-stats .home-inline-icon{flex:0 0 23px;align-self:center;margin:0}
+.modal-actions{gap:14px!important}
+.modal-actions>*{min-width:0}
+.modal>.wide{margin-top:12px}
+@media(max-width:680px){
+ .progress-weight-section .card-title{align-items:center;gap:10px}
+ .progress-weight-section .card-title button{white-space:nowrap}
+ .modal-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important}
+ .modal-actions>*{width:100%;min-width:0}
+ .modal>.wide{margin-top:12px!important}
+ .home-latest-stats>div{gap:4px}
+}
