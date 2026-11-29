@@ -1670,3 +1670,56 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
     flex: 0 0 auto !important;
   }
 }
+
+/* Son düzeltme: gizli/açık egzersiz kartlarında isimler doğal kelime akışıyla satırlansın. */
+.exercise-card .exercise-left {
+  display: grid !important;
+  grid-template-columns: 88px minmax(0, 1fr) !important;
+  align-items: start !important;
+  column-gap: 12px !important;
+  row-gap: 5px !important;
+  min-width: 0 !important;
+  padding-right: 0 !important;
+}
+.exercise-card .exercise-info {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: block !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+  padding: 0 88px 0 0 !important;
+  overflow: visible !important;
+}
+.exercise-card .exercise-info > b {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+  line-height: 1.22 !important;
+}
+.exercise-card .exercise-actions {
+  position: absolute !important;
+  right: 10px !important;
+  top: 12px !important;
+  width: auto !important;
+  max-width: 84px !important;
+}
+@media(max-width:680px) {
+  .exercise-card .exercise-left { grid-template-columns: 88px minmax(0,1fr) !important; column-gap: 10px !important; }
+  .exercise-card .exercise-info { padding-right: 78px !important; }
+}
+
+/* Ana sayfadaki Son Antrenman penceresi salt okunur özet olarak gösterilir. */
+.last-workout-meta { display:flex; flex-direction:column; gap:5px; margin:0 0 12px; color:#24364d; }
+.last-workout-meta span { color:#718096; }
+.last-workout-readonly { display:flex; flex-direction:column; gap:10px; max-height:55dvh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.last-workout-exercise { padding:14px !important; margin:0 !important; }
+.last-workout-exercise h3 { margin:0 0 8px; font-size:16px; }
+.last-workout-sets { display:flex; flex-direction:column; gap:6px; }
+.last-workout-sets > div { display:flex; justify-content:space-between; gap:12px; font-size:14px; }
+.last-workout-sets > div span { text-align:right; }
