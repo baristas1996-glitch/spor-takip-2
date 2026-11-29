@@ -1157,3 +1157,7 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
  .home-last-set-grid{gap:3px;}
  .home-last-set-grid>span{font-size:8px;padding:5px 1px;}
 }
+/* Son antrenman setleri her hareketin kendi kartinda, dikey listelenir. */
+.exercise-card .exercise-history-chips{display:block!important;width:100%!important;min-width:0!important;margin:5px 0 0!important;}
+.exercise-card .exercise-history-chips .last-sets{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:5px!important;width:100%!important;max-width:100%!important;overflow:visible!important;}
+.exercise-card .exercise-history-chips .last-set-chip{display:inline-flex!important;flex:0 0 auto!important;width:max-content!important;max-width:100%!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:11px!important;line-height:1.15!important;padding:5px 9px!important;}
