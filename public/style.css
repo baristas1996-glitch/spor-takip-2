@@ -729,3 +729,28 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
     padding-bottom:calc(88px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+
+/* Son mobil hizalama ve köşe düzeltmeleri */
+@media(max-width:680px) and (orientation:portrait){
+  /* Üst lacivert başlık ve beyaz içerik alanı: renk blokları yumuşak köşelerle ayrılsın */
+  .workspace{background:#f4f7fc !important; overflow:hidden !important; border-radius:0 0 25px 25px !important;}
+  .topbar{border-radius:0 0 25px 25px !important; overflow:hidden !important; box-shadow:0 8px 20px rgba(6,26,48,.16) !important;}
+  .workspace main{border-radius:26px 26px 0 0 !important; overflow:hidden !important; margin-top:0 !important;}
+  /* Bulut etiketi tüm metni gösterecek genişlikte olsun */
+  .cloud-pill{max-width:none !important; min-width:0 !important; flex:0 1 auto !important; gap:5px !important; padding:8px 9px !important; font-size:9px !important; white-space:nowrap !important; overflow:visible !important;}
+  .cloud-pill-text{display:inline-block !important; min-width:0 !important; max-width:none !important; overflow:visible !important; text-overflow:clip !important; white-space:nowrap !important; font-size:9px !important; letter-spacing:-.2px !important;}
+  .cloud-pill-icon{width:18px !important;height:18px !important;flex:0 0 18px !important;}
+  .account-button{flex:0 0 34px !important;}
+  /* Üç özet kartında ikon ve yazı aynı hizada, dikeyde ortalı */
+  .home-metrics .home-metric{align-items:center !important;justify-content:center !important;}
+  .home-metrics .home-metric-icon{align-self:center !important;}
+  .home-metrics .home-metric-copy{align-self:center !important;justify-content:center !important;}
+  /* Son antrenman ve grafik başlıklarında ikon, yazı grubunun tam ortasında */
+  .home-section-title{align-items:center !important;}
+  .home-section-icon{align-self:center !important; margin:0 !important;}
+  .home-section-title>div{display:flex !important;flex-direction:column !important;justify-content:center !important;min-height:39px !important;}
+  .home-graph-heading{align-items:center !important;}
+  .home-graph-icon{align-self:center !important; margin:0 !important;}
+  .home-graph-heading h2{align-self:center !important;line-height:1.15 !important;}
+}
