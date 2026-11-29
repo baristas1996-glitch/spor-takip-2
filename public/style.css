@@ -1424,3 +1424,19 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
     word-break: normal !important;
   }
 }
+
+/* Son düzeltme: hareket adları yalnızca kelime aralarında satır değiştirsin. */
+.exercise-card .exercise-info,
+.exercise-card .exercise-info > b {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+  white-space: normal !important;
+}
+.exercise-card .exercise-info > b {
+  display: block !important;
+  width: 100% !important;
+  line-height: 1.22 !important;
+}
