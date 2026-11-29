@@ -754,3 +754,51 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   .home-graph-icon{align-self:center !important; margin:0 !important;}
   .home-graph-heading h2{align-self:center !important;line-height:1.15 !important;}
 }
+
+/* Ana sayfa son görünüm düzeltmeleri */
+@media(max-width:680px) and (orientation:portrait){
+  /* Üst lacivert başlığın dört köşesi de yuvarlak */
+  .topbar{
+    border-radius:25px !important;
+    overflow:hidden !important;
+    margin:0 0 12px !important;
+    clip-path:inset(0 round 25px) !important;
+  }
+  /* Giriş/çıkış bildirimi yerine üstteki bulut durumu yeterli */
+  .home-page .home-notice{display:none !important;}
+
+  /* Son antrenman ikonunu, tarih/program metnini ve ok düğmesini aynı eksende hizala */
+  .home-latest .home-section-title{
+    display:grid !important;
+    grid-template-columns:48px minmax(0,1fr) 42px !important;
+    align-items:center !important;
+    column-gap:10px !important;
+    min-height:54px !important;
+  }
+  .home-latest .home-section-icon{
+    width:42px !important;height:42px !important;flex:none !important;
+    display:grid !important;place-items:center !important;
+    align-self:center !important;margin:0 !important;
+    font-size:0 !important;line-height:1 !important;
+  }
+  .home-latest .home-section-icon svg{width:27px !important;height:27px !important;display:block !important;}
+  .home-latest .home-section-title>div{
+    min-width:0 !important;min-height:0 !important;
+    display:flex !important;flex-direction:column !important;
+    justify-content:center !important;align-items:flex-start !important;
+    gap:3px !important;
+  }
+  .home-latest .home-section-title h2{margin:0 !important;line-height:1.15 !important;}
+  .home-latest .home-section-title small{display:block !important;margin:0 !important;line-height:1.25 !important;white-space:normal !important;}
+  .home-latest .home-open-latest{
+    width:40px !important;height:40px !important;min-width:40px !important;
+    margin:0 !important;padding:0 !important;justify-self:end !important;align-self:center !important;
+    display:grid !important;place-items:center !important;
+    border:1.5px solid #159d98 !important;border-radius:15px !important;
+    background:#fff !important;color:#102b47 !important;
+    font-size:0 !important;line-height:1 !important;box-shadow:none !important;
+  }
+  .home-latest .home-open-latest svg{width:23px !important;height:23px !important;display:block !important;}
+  /* Terazi ikonu kutu yerine gerçek baskül görünümünde ve tam ortalı */
+  .home-metrics .home-metric-icon svg{display:block !important;overflow:visible !important;}
+}
