@@ -1002,3 +1002,26 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   /* Alt gezinme çubuğunun altındaki içerik görünmesin; çubuğun arkasında yumuşak blur. */
   nav.mobile-tabs{background:rgba(6,26,45,.97) !important;backdrop-filter:blur(16px) saturate(115%) !important;-webkit-backdrop-filter:blur(16px) saturate(115%) !important;}
 }
+
+/* Son istekler: alt menünün ALTINDA kalan alanı bulanıklaştır; menüyü net bırak. */
+@media(max-width:680px) and (orientation:portrait){
+  nav.mobile-tabs{position:fixed !important;z-index:30 !important;overflow:visible !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
+  nav.mobile-tabs::after{
+    content:"" !important;position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;
+    height:54px !important;pointer-events:none !important;z-index:-1 !important;
+    background:rgba(243,247,251,.20) !important;
+    backdrop-filter:blur(10px) saturate(110%) !important;-webkit-backdrop-filter:blur(10px) saturate(110%) !important;
+  }
+  /* Program seçimi ve tarih kutuları eşit ölçüde ve ortalı. */
+  .home-workout-controls{width:100% !important;max-width:100% !important;box-sizing:border-box !important;}
+  .home-workout-field{min-width:0 !important;}
+  .home-workout-field select,.home-workout-field input[type=date]{box-sizing:border-box !important;width:100% !important;height:48px !important;min-height:48px !important;max-width:100% !important;margin:0 !important;text-align:center !important;}
+  .home-workout-field input[type=date]::-webkit-date-and-time-value{display:flex !important;align-items:center !important;justify-content:center !important;width:100% !important;height:48px !important;line-height:48px !important;text-align:center !important;}
+  /* Tekrar ve ağırlık kutuları aynı ebatta; boş alanlarda soluk 0 göster. */
+  .exercise-entry .set{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) !important;}
+  .exercise-entry .set input{box-sizing:border-box !important;width:100% !important;height:40px !important;min-height:40px !important;max-width:none !important;padding:4px 3px !important;text-align:center !important;}
+  .exercise-entry .set input::placeholder{color:#9aa6b4 !important;opacity:1 !important;}
+  /* Son antrenman özetindeki saat simgelerini aynı ölçü ve hizada tut. */
+  .home-latest-stats .home-inline-icon{width:19px !important;height:19px !important;flex:0 0 19px !important;display:inline-grid !important;place-items:center !important;align-self:center !important;line-height:1 !important;margin:0 !important;}
+  .home-latest-stats .home-inline-icon svg{display:block !important;width:19px !important;height:19px !important;}
+}
