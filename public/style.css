@@ -802,3 +802,39 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   /* Terazi ikonu kutu yerine gerçek baskül görünümünde ve tam ortalı */
   .home-metrics .home-metric-icon svg{display:block !important;overflow:visible !important;}
 }
+
+
+/* Four-tab flow: workout setup on Home, movement editor inside Programs */
+.home-workout-controls{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);
+  align-items:center;
+  gap:14px;
+  padding:16px;
+  margin-top:18px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#ffffff,#f4f7fc);
+  border:1px solid #d7e1ee;
+  box-shadow:0 7px 20px rgba(12,38,67,.07);
+}
+.home-workout-field{display:flex;align-items:center;gap:10px;min-width:0}
+.home-workout-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;color:#0b9489}
+.home-workout-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.home-workout-field>div{min-width:0;flex:1}
+.home-workout-field label{display:block;font-weight:750;font-size:13px;color:#10233d;margin:0 0 6px}
+.home-workout-field select,.home-workout-field input{width:100%;min-width:0;height:43px;padding:0 10px;border:1px solid #bdcbdc;border-radius:12px;background:#fff;color:#10233d;font-size:13px}
+.home-workout-divider{height:54px;background:#d5deea}
+.home-workout-hint{grid-column:1/-1;margin:0;color:#64748b;font-size:12px;text-align:center}
+.workout-builder{margin:18px 0 22px}
+.workout-builder .train-toolbar{align-items:center;margin:0 0 12px}
+.workout-builder .train-toolbar .muted{margin:4px 0 0;font-size:12px}
+.workout-builder .exercise-card{margin:0 0 12px}
+.workout-builder .save-workout{margin-top:14px}
+@media(max-width:420px){
+ .home-workout-controls{gap:8px;padding:12px}
+ .home-workout-field{gap:6px}
+ .home-workout-icon{width:27px;height:27px;flex-basis:27px}
+ .home-workout-icon svg{width:25px;height:25px}
+ .home-workout-field label{font-size:11px}
+ .home-workout-field select,.home-workout-field input{font-size:11px;padding:0 6px}
+}
