@@ -929,3 +929,56 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   .home-workout-divider{justify-self:center !important;align-self:center !important;}
   .home-latest-stats .home-inline-icon svg{display:block;width:19px;height:19px;}
 }
+
+
+/* Mobil son düzeltmeler: seçim/tarih hizası, başlık ayıracı ve kompakt set tablosu */
+@media(max-width:680px) and (orientation:portrait){
+  .mobile-brand{flex:1 1 auto !important;max-width:calc(100% - 174px) !important;min-width:0 !important;padding-right:13px !important;margin-right:2px !important;position:relative !important;}
+  .mobile-brand-copy{min-width:0 !important;max-width:100% !important;overflow:hidden !important;}
+  .mobile-brand-copy small,.mobile-brand-name{max-width:100% !important;overflow:hidden !important;text-overflow:clip !important;}
+  .mobile-brand::after{right:3px !important;top:12% !important;bottom:12% !important;width:2px !important;pointer-events:none !important;}
+  .home-workout-controls{
+    width:100% !important;max-width:100% !important;
+    grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr) !important;
+    justify-items:stretch !important;
+    padding:14px 12px !important;gap:8px !important;
+  }
+  .home-workout-field{width:100% !important;min-width:0 !important;max-width:100% !important;}
+  .home-workout-field>div{width:100% !important;min-width:0 !important;max-width:100% !important;}
+  .home-workout-field select,.home-workout-field input{
+    width:100% !important;max-width:100% !important;min-width:0 !important;
+    height:46px !important;min-height:46px !important;
+    display:flex !important;align-items:center !important;justify-content:center !important;
+    text-align:center !important;line-height:normal !important;padding:0 6px !important;
+  }
+  .home-workout-field input[type=date]{
+    -webkit-appearance:none !important;appearance:none !important;
+    display:block !important;padding:0 4px !important;
+    text-align:center !important;
+  }
+  .home-workout-field input[type=date]::-webkit-date-and-time-value{
+    text-align:center !important;margin:0 auto !important;line-height:normal !important;
+  }
+  .home-workout-divider{height:68px !important;align-self:center !important;justify-self:center !important;margin:0 !important;}
+  .exercise-entry{
+    grid-template-columns:minmax(0,1fr) 72px !important;
+    column-gap:6px !important;row-gap:2px !important;
+    align-items:end !important;min-width:0 !important;
+  }
+  .exercise-table-head,.exercise-entry .set{
+    grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) !important;
+    gap:5px !important;min-width:0 !important;
+  }
+  .exercise-entry .set{margin:2px 0 !important;}
+  .exercise-entry .set input{
+    width:100% !important;min-width:0 !important;max-width:100% !important;
+    height:38px !important;min-height:38px !important;padding:4px 3px !important;
+    text-align:center !important;font-size:15px !important;
+  }
+  .exercise-info>b{margin-bottom:1px !important;}
+  .last-date{margin:1px 0 2px !important;line-height:1.05 !important;}
+  .last-sets{margin:2px 0 0 !important;gap:3px !important;}
+  .last-set-chip{padding:3px 5px !important;line-height:1 !important;}
+  .exercise-table-head{margin:0 0 1px !important;line-height:1.05 !important;}
+  .add-set-button{width:72px !important;padding:7px 3px !important;margin-bottom:2px !important;}
+}
