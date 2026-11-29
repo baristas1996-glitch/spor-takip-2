@@ -888,3 +888,44 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
  .modal>.wide{margin-top:12px!important}
  .home-latest-stats>div{gap:4px}
 }
+
+
+/* Son istekler: başlık ayıracı, bulut onayı, metrik hizası ve daha sıkı set satırları */
+@media(max-width:760px){
+  .mobile-brand{position:relative !important;padding-right:14px !important;margin-right:4px !important;}
+  .mobile-brand::after{content:"";position:absolute;right:0;top:8%;bottom:8%;width:3px;border-radius:4px;background:linear-gradient(180deg,#20d5cb 0%,#0b8e94 100%);transform:skewX(-18deg);opacity:.95;}
+  .cloud-pill{background:linear-gradient(135deg,#dffbf8,#b9f1eb) !important;border-color:#8cddd6 !important;color:#073b50 !important;}
+  .cloud-pill-check{display:inline-grid;place-items:center;flex:0 0 15px;width:15px;height:15px;margin-left:1px;border-radius:50%;color:#087f77;font-size:13px;font-weight:900;line-height:1;}
+  .cloud-pill-text{overflow:visible !important;text-overflow:clip !important;}
+  .home-latest-stats>div{display:flex !important;align-items:center !important;align-content:center !important;line-height:1.15 !important;}
+  .home-latest-stats .home-inline-icon{display:grid !important;place-items:center !important;align-self:center !important;line-height:1 !important;transform:translateY(0) !important;}
+  .home-latest-stats>div span:not(.home-inline-icon),.home-latest-stats>div b{display:inline-flex;align-items:center;line-height:1.15;}
+  .exercise-entry .set{margin:2px 0 !important;}
+  .exercise-entry .set input{height:36px !important;min-height:36px !important;}
+}
+
+
+/* Son mobil düzenleme: Program seçin / Tarih alanlarını eşit ve tam ortalı tut */
+@media(max-width:680px) and (orientation:portrait){
+  .home-workout-controls{
+    width:100% !important; max-width:100% !important;
+    grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr) !important;
+    justify-items:stretch !important; align-items:center !important;
+    padding-left:14px !important; padding-right:14px !important;
+    gap:10px !important;
+  }
+  .home-workout-field{
+    width:100% !important; min-width:0 !important; max-width:100% !important;
+    display:flex !important; flex-direction:column !important;
+    align-items:center !important; justify-content:center !important;
+    text-align:center !important; margin:0 !important;
+  }
+  .home-workout-field>div{width:100% !important;min-width:0 !important;max-width:100% !important;}
+  .home-workout-field label{width:100%;text-align:center !important;}
+  .home-workout-field select,.home-workout-field input{
+    display:block !important; width:100% !important; max-width:100% !important;
+    min-width:0 !important; margin:0 auto !important; text-align:center !important;
+  }
+  .home-workout-divider{justify-self:center !important;align-self:center !important;}
+  .home-latest-stats .home-inline-icon svg{display:block;width:19px;height:19px;}
+}
