@@ -1104,3 +1104,13 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
     font-size:16px !important;
   }
 }
+
+/* Son mobil düzenleme: geçmiş set rozetleri yan yana ve okunur */
+.exercise-card .exercise-left{min-width:0;}
+.exercise-card .exercise-info{min-width:0;flex:1 1 auto;}
+.exercise-card .last-sets{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;width:100%!important;max-width:100%!important;overflow:visible!important;}
+.exercise-card .last-set-chip{display:inline-flex!important;flex:0 1 auto!important;width:auto!important;max-width:100%!important;white-space:nowrap!important;font-size:clamp(9px,2.5vw,11px)!important;padding:4px 6px!important;line-height:1.1!important;}
+@media(max-width:680px){
+  .exercise-card .last-sets{flex-flow:row wrap!important;}
+  .exercise-card .last-set-chip{font-size:10px!important;padding:4px 5px!important;}
+}
