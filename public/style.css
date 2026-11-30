@@ -2091,3 +2091,13 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   fill:url(#movementAreaGradient);
   stroke:none;
 }
+
+
+/* Antrenman geçmişi başlığının altında toplam kayıt sayısı. */
+.history-count{
+  display:block;
+  margin:4px 0 12px;
+  color:var(--muted,#7b8798);
+  font-size:14px;
+  font-weight:500;
+}
