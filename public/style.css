@@ -2020,3 +2020,43 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 .exercise-card.is-complete {
   border-left-color: #e9a3aa !important;
 }
+
+
+/* Hareket ekle penceresi: Ekle/Kaldır eşit ölçüde ve liste iPhone'da kaydırılabilir. */
+.modal #exList .item.row [data-pick]{
+  width:126px !important;
+  min-width:126px !important;
+  max-width:126px !important;
+  height:58px !important;
+  min-height:58px !important;
+  padding:0 12px !important;
+  box-sizing:border-box !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 0 126px !important;
+}
+#modal .backdrop{
+  align-items:flex-start !important;
+  justify-content:center !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  -webkit-overflow-scrolling:touch !important;
+  touch-action:pan-y !important;
+  padding-top:max(16px, env(safe-area-inset-top)) !important;
+  padding-bottom:max(16px, env(safe-area-inset-bottom)) !important;
+}
+#modal .modal{
+  max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  -webkit-overflow-scrolling:touch !important;
+  overscroll-behavior:contain !important;
+  touch-action:pan-y !important;
+  flex:0 0 auto !important;
+  margin:auto !important;
+}
+#modal #exList{
+  max-height:none !important;
+  overflow:visible !important;
+}
