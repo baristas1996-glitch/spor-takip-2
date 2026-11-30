@@ -2162,3 +2162,76 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   -webkit-appearance: none;
   appearance: none;
 }
+
+/* iPhone: modal pencereleri alt gezinme çubuğunun üstünde kalsın; Kaydet/Vazgeç daima erişilebilir olsun. */
+@media (max-width: 680px) {
+  #modal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 10050 !important;
+    pointer-events: auto !important;
+  }
+  #modal .backdrop {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 10050 !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important;
+    overflow-y: auto !important;
+  }
+  #modal .modal {
+    position: relative !important;
+    z-index: 10051 !important;
+    width: 100% !important;
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px) !important;
+    margin: 0 auto !important;
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom)) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+  }
+  #modal .modal-actions {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 2 !important;
+    padding-top: 12px !important;
+    padding-bottom: 4px !important;
+    background: #fff !important;
+  }
+  nav.mobile-tabs { z-index: 30 !important; }
+}
+
+/* Geçmiş tablosu: başlık ve kayıt sayısı aynı sol hizada, araları daha sıkı. */
+.history-table-card .history-section-title {
+  margin: 0 0 5px !important;
+  padding: 0 !important;
+}
+.history-table-card .history-count {
+  margin: 0 0 9px !important;
+  padding: 0 !important;
+  text-align: left !important;
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+}
+
+/* Hareket ve Set başlıkları, altlarındaki sayılarla aynı sütun merkezinde hizalansın. */
+@media (max-width: 680px) {
+  .history-table-card .table-head,
+  .history-table-card .history-entry summary {
+    grid-template-columns: 108px minmax(145px, 1fr) 48px 36px 70px 14px !important;
+    column-gap: 5px !important;
+    min-width: 470px !important;
+  }
+  .history-table-card .table-head span:nth-child(3),
+  .history-table-card .table-head span:nth-child(4),
+  .history-table-card .history-entry summary > span:nth-child(3),
+  .history-table-card .history-entry summary > span:nth-child(4) {
+    text-align: center !important;
+  }
+  .history-table-card .table-head span:nth-child(3),
+  .history-table-card .table-head span:nth-child(4) {
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+}
