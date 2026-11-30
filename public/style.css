@@ -2126,3 +2126,39 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
     min-width: 580px !important;
   }
 }
+
+
+/* Son mobil düzeltmeler: geçmiş tablosu, kilo tarihleri ve tarih alanı */
+@media (max-width: 680px) {
+  .history-table-card .table-head,
+  .history-table-card .history-entry summary {
+    grid-template-columns: 108px minmax(150px, 1fr) 44px 38px 72px 14px !important;
+    column-gap: 5px !important;
+    min-width: 470px !important;
+  }
+  .history-weight-card .weight-history-row > div,
+  .history-weight-card .weight-history-row > div > b,
+  .history-weight-card .weight-history-row > div > small {
+    display: block !important;
+    width: 100%;
+  }
+  .history-weight-card .weight-history-row > div > small {
+    margin-top: 5px !important;
+    line-height: 1.35;
+  }
+}
+#modal .field input,
+#modal .field input[type="date"] {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#modal .field input[type="date"] {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 10px 12px !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
