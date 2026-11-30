@@ -1966,3 +1966,42 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
     direction: ltr !important;
   }
 }
+
+
+/* Son istek: hareket adının alanını genişlet, kategori kutusunu ve Göster butonunu koru. */
+@media (max-width: 680px) {
+  .exercise-card.is-collapsed .exercise-left {
+    grid-template-columns: 88px minmax(0, 1fr) !important;
+    column-gap: 10px !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .exercise-card.is-collapsed .exercise-info {
+    grid-column: 2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .exercise-card.is-collapsed .exercise-info > b {
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+  }
+  .exercise-card.is-collapsed .exercise-actions {
+    position: absolute !important;
+    right: 10px !important;
+    top: 12px !important;
+    z-index: 5 !important;
+  }
+  .exercise-card.is-collapsed .exercise-info > b {
+    padding-right: 0 !important;
+  }
+}
