@@ -1912,3 +1912,57 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
     line-height:1.22 !important;
   }
 }
+
+
+/* Kesin yerleşim: kapalı kartlarda egzersiz adı kategori kutusunun SAĞINDA
+   kalan tüm alana yerleşir. Kategori kutusunun ölçüsü 88px olarak korunur. */
+@media (max-width: 680px) {
+  .exercise-card.is-collapsed .exercise-left {
+    display: grid !important;
+    grid-template-columns: 88px minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    column-gap: 12px !important;
+    row-gap: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  .exercise-card.is-collapsed .exercise-category-label {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 88px !important;
+    min-width: 88px !important;
+    max-width: 88px !important;
+    flex: none !important;
+    box-sizing: border-box !important;
+  }
+  .exercise-card.is-collapsed .exercise-info {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0 84px 0 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  .exercise-card.is-collapsed .exercise-info > b {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    hyphens: none !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    direction: ltr !important;
+  }
+}
