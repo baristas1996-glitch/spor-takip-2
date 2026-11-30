@@ -2078,3 +2078,16 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   line-height:1 !important;
   font-size:14px !important;
 }
+
+/* Tekrar gelişimi grafiğinde çizginin altındaki alanı hafifçe doldur. */
+.reps-area-fill{
+  fill:rgba(15, 157, 146, .18);
+  stroke:none;
+}
+
+
+/* Gelişim grafiğinde çizginin altındaki alan, referans görseldeki turkuaz dolgu gibi. */
+.movement-area-fill{
+  fill:url(#movementAreaGradient);
+  stroke:none;
+}
