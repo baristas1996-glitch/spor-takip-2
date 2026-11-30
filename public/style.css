@@ -2027,8 +2027,9 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   width:126px !important;
   min-width:126px !important;
   max-width:126px !important;
-  height:58px !important;
-  min-height:58px !important;
+  height:84px !important;
+  min-height:84px !important;
+  max-height:84px !important;
   padding:0 12px !important;
   box-sizing:border-box !important;
   display:inline-flex !important;
