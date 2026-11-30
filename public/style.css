@@ -2117,9 +2117,9 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 }
 
 
-/* Antrenman kaydı sayısı, ölçüm kaydı sayısıyla aynı yazı boyutunda. */
-.history-count,
-.history-weight-card .card-title small {
-  font-size: 14px !important;
-  line-height: 1.4;
+/* Geçmiş sayfası: kayıt adedi başlıkla aynı sol hizada ve daha yakın. */
+.history-count{
+  display:block;
+  margin:0 4px 12px !important;
+  line-height:1.35;
 }
