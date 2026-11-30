@@ -1848,3 +1848,67 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
     direction:ltr !important;
   }
 }
+
+
+/* Son mobil düzeltme: kategori kutusunu eski 88px ölçüsüne döndür;
+   yalnızca egzersiz adını yatay ve doğal satır akışında göster. */
+@media(max-width:680px){
+  .exercise-card .exercise-left,
+  .exercise-card.is-collapsed .exercise-left{
+    display:grid !important;
+    grid-template-columns:88px minmax(0,1fr) !important;
+    grid-template-rows:auto auto !important;
+    align-items:start !important;
+    column-gap:12px !important;
+    row-gap:8px !important;
+    min-width:0 !important;
+    width:100% !important;
+  }
+  .exercise-card .exercise-icon,
+  .exercise-card .exercise-category-label{
+    grid-column:1 !important;
+    grid-row:1 !important;
+    width:88px !important;
+    min-width:88px !important;
+    max-width:88px !important;
+    flex:0 0 88px !important;
+    min-height:52px !important;
+    height:auto !important;
+    padding:6px 5px !important;
+    box-sizing:border-box !important;
+    writing-mode:horizontal-tb !important;
+    text-orientation:mixed !important;
+    white-space:normal !important;
+    word-break:normal !important;
+    overflow-wrap:break-word !important;
+  }
+  .exercise-card .exercise-info,
+  .exercise-card.is-collapsed .exercise-info{
+    grid-column:2 !important;
+    grid-row:1 !important;
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    padding:0 64px 0 0 !important;
+    margin:0 !important;
+    overflow:visible !important;
+    writing-mode:horizontal-tb !important;
+    direction:ltr !important;
+  }
+  .exercise-card .exercise-info > b,
+  .exercise-card.is-collapsed .exercise-info > b{
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    white-space:normal !important;
+    word-break:normal !important;
+    overflow-wrap:break-word !important;
+    hyphens:none !important;
+    writing-mode:horizontal-tb !important;
+    text-orientation:mixed !important;
+    direction:ltr !important;
+    line-height:1.22 !important;
+  }
+}
