@@ -1817,3 +1817,34 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 }
 .program-actions{display:flex;flex-direction:column;gap:7px;min-width:82px;}
 .program-actions button{min-width:82px;}
+
+
+/* Yalnızca kırmızıyla işaretlenen egzersiz adı alanını düzelt.
+   Yeşil kategori etiketi ve boyutları bu kuralla değiştirilmez. */
+@media(max-width:680px){
+  .exercise-card .exercise-info,
+  .exercise-card.is-collapsed .exercise-info{
+    grid-column:2 !important;
+    grid-row:1 !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    padding:0 !important;
+    margin:0 !important;
+    overflow:visible !important;
+  }
+  .exercise-card .exercise-info > b,
+  .exercise-card.is-collapsed .exercise-info > b{
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    white-space:normal !important;
+    word-break:normal !important;
+    overflow-wrap:break-word !important;
+    hyphens:none !important;
+    writing-mode:horizontal-tb !important;
+    text-orientation:mixed !important;
+    direction:ltr !important;
+  }
+}
