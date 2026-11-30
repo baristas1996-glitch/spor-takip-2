@@ -1724,25 +1724,7 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 .last-workout-sets > div { display:flex; justify-content:space-between; gap:12px; font-size:14px; }
 .last-workout-sets > div span { text-align:right; }
 
-
-/* Son düzeltme: hareket adları ve kategori etiketleri normal yatay yazı akışında. */
-.exercise-card .exercise-info,
-.exercise-card .exercise-info > b,
-.exercise-card .exercise-category-label {
-  writing-mode: horizontal-tb !important;
-  text-orientation: mixed !important;
-  direction: ltr !important;
-  unicode-bidi: normal !important;
-}
-.exercise-card .exercise-info > b {
-  word-break: normal !important;
-  overflow-wrap: break-word !important;
-  white-space: normal !important;
-  hyphens: none !important;
-  text-align: left !important;
-}
-.exercise-card .exercise-category-label {
-  word-break: normal !important;
-  overflow-wrap: break-word !important;
-  white-space: normal !important;
-}
+/* Son Antrenman penceresinde kategori başlıkları ve alfabetik egzersiz grupları. */
+.last-workout-category-group{display:flex;flex-direction:column;gap:9px;margin:0 0 8px;}
+.last-workout-category{margin:8px 2px 2px;padding:0 0 7px;border-bottom:1px solid #dce4ee;color:#2b8f91;font-size:15px;font-weight:800;letter-spacing:.2px;}
+.last-workout-exercise h4{margin:0 0 8px;font-size:16px;}
