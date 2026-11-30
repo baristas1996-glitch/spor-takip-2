@@ -190,7 +190,7 @@ function account(){
   });
  }
 }
-document.querySelectorAll('nav [data-tab],.mobile-tabs [data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(tab==='train'){tab='programs';if(!draft){draft={id:uid(),name:'Serbest antrenman',date:today(),programId:'',exercises:[]};render()}else render()}else render();requestAnimationFrame(resetPageScroll)});$('#account').onclick=account;$('#sidebarAccount').onclick=account;
+document.addEventListener('click',e=>{const b=e.target.closest('nav [data-tab],.mobile-tabs [data-tab]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();tab=b.dataset.tab;if(tab==='train'){tab='programs';if(!draft){draft={id:uid(),name:'Serbest antrenman',date:today(),programId:'',exercises:[]};render()}else render()}else render();requestAnimationFrame(resetPageScroll)},true);$('#account').onclick=account;$('#sidebarAccount').onclick=account;
 async function init(){if(token)load();else state=seed();render();if(token){try{await syncDown();await syncUp(false)}catch(e){console.warn(e);state=seed();render();toast('Bulut eşitleme başarısız: '+e.message)}}}
 init();
 })();

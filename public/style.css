@@ -2101,3 +2101,17 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   font-size:14px;
   font-weight:500;
 }
+
+
+/* Alt menü dokunma alanı ve tıklama önceliği */
+@media(max-width:680px){
+  nav.mobile-tabs{
+    z-index:9999 !important;
+    pointer-events:auto !important;
+    isolation:isolate;
+  }
+  nav.mobile-tabs button,
+  nav.mobile-tabs button *{
+    pointer-events:auto !important;
+  }
+}
