@@ -2061,3 +2061,20 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   max-height:none !important;
   overflow:visible !important;
 }
+
+
+/* Ekle/Kaldır: sabit gerçek ekran boyutu, aynı ölçü ve mobil flex büyümesi kapalı. */
+#modal .modal #exList .item.row > button[data-pick]{
+  box-sizing:border-box !important;
+  width:63px !important;
+  min-width:63px !important;
+  max-width:63px !important;
+  flex:0 0 63px !important;
+  height:42px !important;
+  min-height:42px !important;
+  max-height:42px !important;
+  padding:0 !important;
+  margin:0 !important;
+  line-height:1 !important;
+  font-size:14px !important;
+}
