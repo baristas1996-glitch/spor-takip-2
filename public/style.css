@@ -2115,3 +2115,11 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
     pointer-events:auto !important;
   }
 }
+
+
+/* Antrenman kaydı sayısı, ölçüm kaydı sayısıyla aynı yazı boyutunda. */
+.history-count,
+.history-weight-card .card-title small {
+  font-size: 14px !important;
+  line-height: 1.4;
+}
