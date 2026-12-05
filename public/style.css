@@ -2261,3 +2261,77 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
     max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px) !important;
   }
 }
+
+
+/* Gelişim grafiği: son 7 kayıt, yatay tarih etiketleri ve seçilen metriğe bağlı birim */
+.movement-chart-wrap{padding:12px 10px 8px!important;overflow:hidden!important}
+.movement-chart{width:100%!important;min-width:0!important;display:block!important;aspect-ratio:300/196!important}
+.movement-chart .axis-title{font-size:8px;font-weight:800}
+.movement-chart .axis-label{font-size:8px}
+.movement-date-label{fill:#667b91;font-size:7px;text-anchor:middle}
+.movement-records .item{gap:10px}
+.movement-records .item b{white-space:nowrap}
+@media(max-width:680px){
+  .movement-chart-wrap{padding:12px 8px 7px!important}
+  .movement-chart{min-width:0!important;width:100%!important}
+  .movement-date-label{font-size:6.5px}
+}
+
+/* iPhone: antrenman kaydından sonra sayfa aşağıda kalmasın; alt menü için
+   gereken boşluk dışında fazladan dikey alan oluşturulmasın. */
+@media(max-width:680px) and (orientation:portrait){
+  html,body{overflow-x:hidden!important;overscroll-behavior-y:none}
+  .workspace{
+    padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;
+    min-height:100dvh!important;
+  }
+  .workspace main{
+    padding-bottom:8px!important;
+    margin-bottom:0!important;
+  }
+  #view{min-height:0!important;padding-bottom:0!important}
+  .home-page{padding-bottom:0!important;margin-bottom:0!important}
+  nav.mobile-tabs{
+    bottom:calc(env(safe-area-inset-bottom) + 8px)!important;
+  }
+  nav.mobile-tabs::after{
+    height:calc(env(safe-area-inset-bottom) + 8px)!important;
+  }
+}
+
+
+/* Gelişim grafiği: son 7 kayıt, yatay tarih etiketleri ve seçilen metriğe bağlı birim */
+.movement-chart-wrap{padding:12px 10px 8px!important;overflow:hidden!important}
+.movement-chart{width:100%!important;min-width:0!important;display:block!important;aspect-ratio:300/196!important}
+.movement-chart .axis-title{font-size:8px;font-weight:800}
+.movement-chart .axis-label{font-size:8px}
+.movement-date-label{fill:#667b91;font-size:7px;text-anchor:middle}
+.movement-records .item{gap:10px}
+.movement-records .item b{white-space:nowrap}
+@media(max-width:680px){
+  .movement-chart-wrap{padding:12px 8px 7px!important}
+  .movement-chart{min-width:0!important;width:100%!important}
+  .movement-date-label{font-size:6.5px}
+}
+
+/* iPhone: antrenman kaydından sonra sayfa aşağıda kalmasın; alt menü için
+   gereken boşluk dışında fazladan dikey alan oluşturulmasın. */
+@media(max-width:680px) and (orientation:portrait){
+  html,body{overflow-x:hidden!important;overscroll-behavior-y:none}
+  .workspace{
+    padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;
+    min-height:100dvh!important;
+  }
+  .workspace main{
+    padding-bottom:8px!important;
+    margin-bottom:0!important;
+  }
+  #view{min-height:0!important;padding-bottom:0!important}
+  .home-page{padding-bottom:0!important;margin-bottom:0!important}
+  nav.mobile-tabs{
+    bottom:calc(env(safe-area-inset-bottom) + 8px)!important;
+  }
+  nav.mobile-tabs::after{
+    height:calc(env(safe-area-inset-bottom) + 8px)!important;
+  }
+}
