@@ -86,7 +86,24 @@ function progress(){
    });
   });
  });
- const bestHtml=Object.entries(best).sort((a,b)=>a[0].localeCompare(b[0],'tr')).map(([name,x])=>`<div class="best-value-item"><div class="best-value-copy"><b>${esc(name)}</b><small>${x.timeBased?`${x.reps} sn`: `${x.reps} tekrar`} · ${date(x.date)}</small></div><strong>${x.timeBased?`${x.reps} sn`:`${x.kg} kg`}</strong></div>`).join('');
+ const categoryFor=name=>{
+  const lib=state.exercises.find(x=>String(x.name||'').trim().toLocaleLowerCase('tr')===String(name||'').trim().toLocaleLowerCase('tr'));
+  const category=String(lib?.category||'').trim();
+  return category||'Kategorisiz';
+ };
+ const groupedBest=new Map();
+ Object.entries(best).forEach(([name,x])=>{
+  const category=categoryFor(name);
+  if(!groupedBest.has(category))groupedBest.set(category,[]);
+  groupedBest.get(category).push({name,...x});
+ });
+ const categoryOrder=[...EXERCISE_CATEGORIES,'Kategorisiz'];
+ const bestHtml=[...groupedBest.entries()]
+  .sort((a,b)=>{
+   const ai=categoryOrder.indexOf(a[0]),bi=categoryOrder.indexOf(b[0]);
+   return (ai<0?999:ai)-(bi<0?999:bi)||a[0].localeCompare(b[0],'tr');
+  })
+  .map(([category,items])=>`<section class="best-value-category"><h3 class="best-value-category-title">${esc(category)}</h3><div class="best-value-category-items">${items.sort((a,b)=>a.name.localeCompare(b.name,'tr')).map(x=>`<div class="best-value-item"><div class="best-value-copy"><b>${esc(x.name)}</b><small>${x.timeBased?`${x.reps} sn`:`${x.reps} tekrar`} · ${date(x.date)}</small></div><strong>${x.timeBased?`${x.reps} sn`:`${x.kg} kg`}</strong></div>`).join('')}</div></section>`).join('');
  const all=weights.slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
  const weightPoints=all.slice(-7).map(x=>({d:x.date,v:Number(x.kg)||0}));
  const weightGraph=weightPoints.length?chart(weightPoints,'kg','Vücut ağırlığı'):'<div class="empty">İlk ölçümünü ekleyerek grafiğini oluştur.</div>';

@@ -2292,3 +2292,12 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
  .best-value-copy small{font-size:11px}
  .best-value-item>strong{font-size:13px}
 }
+
+/* En iyi değerler: hareketleri kas grubu başlıkları altında grupla */
+.best-value-category{margin-top:14px}
+.best-value-category:first-child{margin-top:8px}
+.best-value-category-title{margin:0;padding:10px 2px 8px;color:#087f78;font-size:16px;font-weight:850;border-bottom:1px solid #dce8ee}
+.best-value-category-items{display:flex;flex-direction:column}
+.best-value-category .best-value-item{padding-left:10px}
+.best-value-category:last-child .best-value-item:last-child{border-bottom:0}
+@media(max-width:680px){.best-value-category-title{font-size:15px;padding:9px 2px 7px}.best-value-category .best-value-item{padding-left:8px}}
