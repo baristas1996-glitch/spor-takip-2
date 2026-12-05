@@ -2301,3 +2301,15 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 .best-value-category .best-value-item{padding-left:10px}
 .best-value-category:last-child .best-value-item:last-child{border-bottom:0}
 @media(max-width:680px){.best-value-category-title{font-size:15px;padding:9px 2px 7px}.best-value-category .best-value-item{padding-left:8px}}
+
+
+/* Kısmen doldurulmuş ancak tüm setleri tamamlanmamış hareketler */
+.exercise-card.is-partial:not(.is-complete) {
+  border-left-color: #e6c45e !important;
+}
+.exercise-card .exercise-category-label.is-partial:not(.is-complete) {
+  background: linear-gradient(145deg, #fff2c9, #ffe5a0) !important;
+  color: #765b18 !important;
+  border: 1px solid #e9cf79 !important;
+  box-shadow: 0 4px 10px rgba(190, 150, 55, .12) !important;
+}
