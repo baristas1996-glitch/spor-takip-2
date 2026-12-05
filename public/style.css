@@ -2244,3 +2244,20 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 #modal:empty { display:none; }
 #modal .backdrop { pointer-events:auto !important; }
 #modal .modal { pointer-events:auto !important; }
+
+
+/* Modal pencereleri: iPhone ekraninda yatay ve dikey olarak tam ortala. */
+@media (max-width: 680px) {
+  #modal .backdrop {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  #modal .modal {
+    margin: auto !important;
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px) !important;
+  }
+}
