@@ -2262,76 +2262,33 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   }
 }
 
-
-/* Gelişim grafiği: son 7 kayıt, yatay tarih etiketleri ve seçilen metriğe bağlı birim */
-.movement-chart-wrap{padding:12px 10px 8px!important;overflow:hidden!important}
-.movement-chart{width:100%!important;min-width:0!important;display:block!important;aspect-ratio:300/196!important}
-.movement-chart .axis-title{font-size:8px;font-weight:800}
-.movement-chart .axis-label{font-size:8px}
-.movement-date-label{fill:#667b91;font-size:7px;text-anchor:middle}
-.movement-records .item{gap:10px}
-.movement-records .item b{white-space:nowrap}
+/* Gelişim ekranı: son 7 kayıt, gerçek veri etiketleri ve sade bölüm sırası */
+.progress-chart-card,
+.progress-weight-section,
+.progress-summary{margin-top:14px}
+.progress-graph-wrap{margin-top:12px;padding:12px 10px;overflow:hidden}
+.progress-data-chart{width:100%;min-width:0;height:auto;aspect-ratio:370/224;display:block;overflow:visible}
+.progress-data-chart .point-label{fill:#19334d;font-size:8px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round}
+.progress-data-chart .date-label{fill:#667b91;font-size:8px;font-weight:600;text-anchor:middle}
+.progress-data-chart .axis-title{font-size:9px;font-weight:800}
+.progress-data-chart .grid-line{stroke:#d9e4ee;stroke-width:1;stroke-dasharray:3 4;opacity:.9}
+.progress-data-chart .kg-line{stroke-width:2.8}
+.progress-data-chart .kg-dot{stroke:#079c91;stroke-width:1.5}
+.progress-summary{align-self:stretch}
+.best-value-list{display:flex;flex-direction:column;gap:0}
+.best-value-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #e6edf3}
+.best-value-item:last-child{border-bottom:0}
+.best-value-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.best-value-copy b{display:block;color:#102b47;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.best-value-copy small{display:block;color:#718196;font-size:12px;line-height:1.3}
+.best-value-item>strong{flex:0 0 auto;color:#102b47;font-size:15px;white-space:nowrap}
+.progress-weight-section .card-title{margin-bottom:0}
 @media(max-width:680px){
-  .movement-chart-wrap{padding:12px 8px 7px!important}
-  .movement-chart{min-width:0!important;width:100%!important}
-  .movement-date-label{font-size:6.5px}
-}
-
-/* iPhone: antrenman kaydından sonra sayfa aşağıda kalmasın; alt menü için
-   gereken boşluk dışında fazladan dikey alan oluşturulmasın. */
-@media(max-width:680px) and (orientation:portrait){
-  html,body{overflow-x:hidden!important;overscroll-behavior-y:none}
-  .workspace{
-    padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;
-    min-height:100dvh!important;
-  }
-  .workspace main{
-    padding-bottom:8px!important;
-    margin-bottom:0!important;
-  }
-  #view{min-height:0!important;padding-bottom:0!important}
-  .home-page{padding-bottom:0!important;margin-bottom:0!important}
-  nav.mobile-tabs{
-    bottom:calc(env(safe-area-inset-bottom) + 8px)!important;
-  }
-  nav.mobile-tabs::after{
-    height:calc(env(safe-area-inset-bottom) + 8px)!important;
-  }
-}
-
-
-/* Gelişim grafiği: son 7 kayıt, yatay tarih etiketleri ve seçilen metriğe bağlı birim */
-.movement-chart-wrap{padding:12px 10px 8px!important;overflow:hidden!important}
-.movement-chart{width:100%!important;min-width:0!important;display:block!important;aspect-ratio:300/196!important}
-.movement-chart .axis-title{font-size:8px;font-weight:800}
-.movement-chart .axis-label{font-size:8px}
-.movement-date-label{fill:#667b91;font-size:7px;text-anchor:middle}
-.movement-records .item{gap:10px}
-.movement-records .item b{white-space:nowrap}
-@media(max-width:680px){
-  .movement-chart-wrap{padding:12px 8px 7px!important}
-  .movement-chart{min-width:0!important;width:100%!important}
-  .movement-date-label{font-size:6.5px}
-}
-
-/* iPhone: antrenman kaydından sonra sayfa aşağıda kalmasın; alt menü için
-   gereken boşluk dışında fazladan dikey alan oluşturulmasın. */
-@media(max-width:680px) and (orientation:portrait){
-  html,body{overflow-x:hidden!important;overscroll-behavior-y:none}
-  .workspace{
-    padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;
-    min-height:100dvh!important;
-  }
-  .workspace main{
-    padding-bottom:8px!important;
-    margin-bottom:0!important;
-  }
-  #view{min-height:0!important;padding-bottom:0!important}
-  .home-page{padding-bottom:0!important;margin-bottom:0!important}
-  nav.mobile-tabs{
-    bottom:calc(env(safe-area-inset-bottom) + 8px)!important;
-  }
-  nav.mobile-tabs::after{
-    height:calc(env(safe-area-inset-bottom) + 8px)!important;
-  }
+ .progress-chart-card,.progress-weight-section,.progress-summary{padding:15px;margin:12px 0}
+ .progress-graph-wrap{padding:10px 7px}
+ .progress-data-chart{min-width:0}
+ .best-value-item{padding:11px 1px}
+ .best-value-copy b{font-size:13px}
+ .best-value-copy small{font-size:11px}
+ .best-value-item>strong{font-size:13px}
 }
