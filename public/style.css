@@ -2347,3 +2347,9 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   .mobile-brand-icon .app-icon-svg{display:block;width:36px;height:36px}
   nav.mobile-tabs button span .app-icon-svg{display:block;width:26px;height:26px;fill:initial;stroke:initial}
 }
+
+/* Geçmiş antrenmanı düzenlerken boş set alanlarının 0 ipucunu soluk göster. */
+#modal #editExercises .set input::placeholder {
+  color: #9aa6b4 !important;
+  opacity: 1 !important;
+}
