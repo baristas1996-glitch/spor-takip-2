@@ -458,7 +458,7 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   nav.mobile-tabs { display:flex !important; justify-content:space-around !important; gap:2px !important; overflow:hidden !important; padding:6px 5px calc(6px + env(safe-area-inset-bottom)) !important; }
   nav.mobile-tabs button { flex:1 1 20% !important; min-width:0 !important; max-width:none !important; min-height:53px !important; gap:4px !important; padding:5px 1px !important; }
   nav.mobile-tabs button span { display:grid !important; place-items:center; width:24px; height:24px; font-size:0 !important; }
-  nav.mobile-tabs button span svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  nav.mobile-tabs button span svg { width:22px; height:22px; }
   nav.mobile-tabs button small { font-size:9px !important; line-height:1.1 !important; font-weight:700 !important; white-space:nowrap; }
 }
 @media (max-width:680px) and (orientation:portrait) {
@@ -577,8 +577,6 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   nav.mobile-tabs button span { display:grid !important; place-items:center !important; width:27px !important; height:27px !important; font-size:0 !important; }
   nav.mobile-tabs button span svg {
     display:block !important; width:25px !important; height:25px !important;
-    fill:none !important; stroke:currentColor !important; stroke-width:1.9 !important;
-    stroke-linecap:round !important; stroke-linejoin:round !important;
   }
   nav.mobile-tabs button small { display:block !important; font-size:10px !important; line-height:1.05 !important; font-weight:750 !important; }
   nav.mobile-tabs button.active {
@@ -625,7 +623,7 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 @media(max-width:680px) and (orientation:portrait){
  .topbar{height:82px!important;min-height:82px!important;padding:8px 10px!important;gap:6px!important;background:linear-gradient(112deg,#061a2d 0%,#0a2b46 70%,#071d35 100%)!important}
  .mobile-brand{gap:7px!important;min-width:0!important}
- .mobile-brand-icon{width:39px!important;height:39px!important;flex:0 0 39px!important;transform:rotate(-34deg);color:#20d5cb!important}
+ .mobile-brand-icon{width:39px!important;height:39px!important;flex:0 0 39px!important;transform:none!important;color:#20d5cb!important}
  .mobile-brand-icon svg{width:39px!important;height:39px!important}
  .mobile-brand-name{font-size:16px!important;letter-spacing:-.5px!important}
  .mobile-brand-copy small{font-size:9px!important}
@@ -2338,3 +2336,10 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 .home-workout-icon{display:grid;place-items:center}
 .mobile-tabs button.active .app-icon-svg{filter:drop-shadow(0 1px 2px rgba(255,255,255,.16))}
 @media(max-width:680px){.home-inline-icon .app-icon-svg{width:19px;height:19px}.home-workout-icon .app-icon-svg{width:26px;height:26px}}
+
+
+/* Son ikon düzeltmesi: üst logo, özet kartındaki dambıl ile aynı açıda ve tek dönüşte gösterilir. */
+@media(max-width:680px) and (orientation:portrait){.mobile-brand-icon{transform:none!important}.mobile-brand-icon svg{transform:none!important}}
+
+/* Alt menü ikonları kendi SVG dolgu ve çizgi renklerini korur; yalnızca boyutlandırılır. */
+@media(max-width:680px){nav.mobile-tabs button span svg{fill:unset!important;stroke:unset!important}}
