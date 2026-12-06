@@ -2374,3 +2374,32 @@ nav.mobile-tabs button span .app-icon-svg [stroke="#078f87"],
 nav.mobile-tabs button span .app-icon-svg [stroke="#079b91"] {
   stroke: #078e87 !important;
 }
+
+
+/* Calendar opened from the Total Workouts summary card */
+.home-metric-action{cursor:pointer;text-align:left;color:inherit;font:inherit;outline:none;transition:transform .14s ease,box-shadow .14s ease}
+.home-metric-action:active{transform:scale(.985)}
+.home-metric-action:focus-visible{outline:3px solid rgba(7,159,149,.35);outline-offset:3px}
+.calendar-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.calendar-modal-head h2{margin:0 0 4px!important}
+.calendar-modal-head small{color:#718196}
+.calendar-close{width:34px;height:34px;padding:0!important;border-radius:50%!important;font-size:24px!important;line-height:1!important;background:#edf7f6!important;color:#087d76!important;border:1px solid #c5e8e4!important;box-shadow:none!important}
+.calendar-month-nav{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;margin:12px 0}
+.calendar-month-nav strong{text-align:center;text-transform:capitalize;font-size:17px;color:#102b47}
+.calendar-nav-button{height:38px;padding:0!important;border-radius:10px!important;background:#e8f7f5!important;color:#087d76!important;border:1px solid #bfe5e1!important;box-shadow:none!important;font-size:25px!important;line-height:1!important}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-weekdays{margin-bottom:6px}
+.calendar-weekdays span{text-align:center;color:#718196;font-size:11px;font-weight:800;padding:7px 0}
+.calendar-days{grid-auto-rows:minmax(42px,auto)}
+.calendar-empty{min-height:42px}
+.calendar-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:42px;padding:4px 2px!important;border:1px solid transparent!important;border-radius:10px!important;background:#f2f6fa!important;color:#233a53!important;box-shadow:none!important;font-size:14px!important;font-weight:650!important}
+.calendar-day.has-workout{background:#dff7f3!important;border-color:#55c9bd!important;color:#087b74!important;font-weight:850!important}
+.calendar-day.has-workout i{font-size:10px;line-height:8px;font-style:normal;color:#079f95}
+.calendar-day.selected{outline:2px solid #087f79!important;outline-offset:1px;background:#0aa99e!important;color:#fff!important}
+.calendar-day.selected i{color:#fff}
+.calendar-day-detail{margin-top:14px;padding:13px;border:1px solid #dce8f0;border-radius:13px;background:#f8fbfd}
+.calendar-day-detail h3{margin:0 0 9px;color:#102b47;font-size:15px}
+.calendar-workout-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #e5edf3;font-size:13px}
+.calendar-workout-row span{color:#718196;text-align:right;font-size:11px;white-space:nowrap}
+.calendar-hint{margin:13px 0 0;color:#718196;font-size:12px;line-height:1.45}
+@media(max-width:680px){.calendar-grid{gap:4px}.calendar-days{grid-auto-rows:minmax(40px,auto)}.calendar-day{min-height:40px;border-radius:9px!important;font-size:13px!important}.calendar-modal-head h2{font-size:18px!important}.calendar-workout-row{align-items:flex-start;flex-direction:column;gap:3px}}
