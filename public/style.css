@@ -2403,3 +2403,10 @@ nav.mobile-tabs button span .app-icon-svg [stroke="#079b91"] {
 .calendar-workout-row span{color:#718196;text-align:right;font-size:11px;white-space:nowrap}
 .calendar-hint{margin:13px 0 0;color:#718196;font-size:12px;line-height:1.45}
 @media(max-width:680px){.calendar-grid{gap:4px}.calendar-days{grid-auto-rows:minmax(40px,auto)}.calendar-day{min-height:40px;border-radius:9px!important;font-size:13px!important}.calendar-modal-head h2{font-size:18px!important}.calendar-workout-row{align-items:flex-start;flex-direction:column;gap:3px}}
+
+
+/* Sağ ok: Toplam Antrenman kartının takvime açıldığını görsel olarak belirtir. */
+.home-metric-action{position:relative;padding-right:54px!important}
+.home-metric-arrow{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:40px;display:grid;place-items:center;border:1.5px solid #149f98;border-radius:12px;color:#102b47;background:transparent;pointer-events:none}
+.home-metric-arrow svg{width:22px;height:22px;display:block}
+@media(max-width:680px){.home-metric-action{padding-right:35px!important}.home-metric-arrow{right:5px;width:25px;height:32px;border-radius:9px}.home-metric-arrow svg{width:18px;height:18px}}

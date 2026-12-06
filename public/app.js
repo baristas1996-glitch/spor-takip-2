@@ -55,7 +55,7 @@ function home(){
  const series=selected?state.workouts.slice().sort((a,b)=>a.date.localeCompare(b.date)).flatMap(w=>(w.exercises||[]).filter(e=>e.name===selected).map(e=>({d:w.date,kg:Math.max(0,...(e.sets||[]).map(x=>+x.kg||0))}))).slice(-15):[];
  const dumbbell=appIcon('workout');
  const homeIcon=appIcon('home');
- const metric=(label,value,icon,action='')=>`<div class="home-metric ${action?'home-metric-action':''}" ${action?`role="button" tabindex="0" data-a="${action}" aria-label="${label}: takvimi aç"`:''}><span class="home-metric-icon">${icon}</span><div class="home-metric-copy"><small>${label}</small><strong>${value}</strong></div></div>`;
+ const metric=(label,value,icon,action='')=>`<div class="home-metric ${action?'home-metric-action':''}" ${action?`role="button" tabindex="0" data-a="${action}" aria-label="${label}: takvimi aç"`:''}><span class="home-metric-icon">${icon}</span><div class="home-metric-copy"><small>${label}</small><strong>${value}</strong></div>${action?`<span class="home-metric-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:''}</div>`;
  return `<section class="page home-page">
  
  <div class="home-intro"><span class="home-intro-icon">${homeIcon}</span><div><h1>Ana Sayfa</h1><p>Antrenman özetin ve gelişim durumun.</p></div></div>
