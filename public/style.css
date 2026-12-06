@@ -2425,5 +2425,5 @@ nav.mobile-tabs button span .app-icon-svg [stroke="#079b91"] {
 .rest-timer-ring.is-warning .rest-timer-progress{stroke:#e11d2e}
 .rest-timer-ring.is-warning strong{color:#d7192d}
 .rest-timer-close{width:min(100%,290px);min-height:58px;border:2px solid #ed2638!important;border-radius:999px!important;background:#fff4f4!important;color:#c81729!important;font-size:20px!important;font-weight:800!important;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:none!important}
-.rest-timer-close span{font-size:32px;line-height:1;font-weight:400}
+.rest-timer-close span{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;font-size:1.5em;line-height:1;font-weight:400;flex:0 0 1em;transform:translateY(2px)}
 @media(max-width:480px){.rest-timer-dialog{width:min(100%,360px);padding:24px 20px 22px;border-radius:26px}.rest-timer-dialog h2{margin-bottom:20px}.rest-timer-ring{margin-bottom:20px}.rest-timer-close{min-height:54px;font-size:18px!important}}
