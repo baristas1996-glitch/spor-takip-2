@@ -167,15 +167,39 @@ function updateNavigationIcons(){
  });
 }
 function render(){const views={home,programs,history,progress,weight:weightPage,settings};const view=views[tab]||home;$('#view').innerHTML=token?view():`<section class="page auth-locked"><div class="card auth-lock-card"><div class="auth-lock-icon">☁</div><h1>Bulut hesabına giriş yap</h1><p class="sub">Antrenmanlarını, programlarını, egzersizlerini ve ölçümlerini görmek veya kullanmak için bulut hesabına giriş yapmalısın.</p><button type="button" id="gateLogin">Giriş yap / Kayıt ol</button><p class="muted">Hesabına giriş yapmadığında kişisel verilerin bu ekranda gösterilmez.</p></div></section>`;document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));const accountBtn=$('#account');if(accountBtn){accountBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c.5-4.3 3.2-6.5 8-6.5s7.5 2.2 8 6.5" fill="currentColor"/></svg>';accountBtn.setAttribute('aria-label',token?'Bulut hesabı: '+username:'Bulut hesabı');}const title=({'home':'Ana Sayfa','programs':'Programlar','history':'Geçmiş','progress':'Gelişim','weight':'Vücut Ağırlığı','settings':'Hesap & Bulut'})[tab]||'Ana Sayfa';$('#topPageTitle').textContent=title;$('#cloudStatus').innerHTML=token?'<svg class="cloud-pill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 18.5h11a4 4 0 0 0 .4-8A6.5 6.5 0 0 0 5.3 9.4a4.6 4.6 0 0 0 1.2 9.1Z"/><path d="m9 12.5 2 2 4-4"/></svg><span class="cloud-pill-text">Bulut: Eşitlendi</span><span class="cloud-pill-check" aria-label="Eşitlendi">✓</span>':'<svg class="cloud-pill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 18.5h11a4 4 0 0 0 .4-8A6.5 6.5 0 0 0 5.3 9.4a4.6 4.6 0 0 0 1.2 9.1Z"/></svg><span class="cloud-pill-text">Bulut: Bağlı değil</span>';$('#sidebarCloud').textContent=token?'Eşitlendi':'Bağlı değil';$('#sidebarUsername').textContent=token?username:'Misafir';document.querySelectorAll('.mobile-tabs [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));updateNavigationIcons();bind()}
-let restTimerInterval=null,restTimerEndAt=0;
+let restTimerInterval=null,restTimerEndAt=0,restTimerAudioContext=null;
 function closeRestTimer(){
  if(restTimerInterval){clearInterval(restTimerInterval);restTimerInterval=null;}
  const overlay=$('#restTimerOverlay');if(overlay)overlay.remove();restTimerEndAt=0;
 }
+function prepareRestTimerAudio(){
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  if(!restTimerAudioContext)restTimerAudioContext=new AudioContextClass();
+  if(restTimerAudioContext.state==='suspended')restTimerAudioContext.resume().catch(()=>{});
+ }catch(e){}
+}
+function playRestTimerAlert(){
+ try{
+  const ctx=restTimerAudioContext;
+  if(!ctx)return;
+  const play=()=>{
+   const now=ctx.currentTime;
+   const osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(880,now);
+   gain.gain.setValueAtTime(0.0001,now);
+   [[0,0.28],[0.22,0.0001],[0.42,0.28],[0.64,0.0001],[0.84,0.28],[1.12,0.0001]].forEach(([t,v])=>gain.gain.setValueAtTime(v,now+t));
+   osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+1.15);
+  };
+  if(ctx.state==='suspended')ctx.resume().then(play).catch(()=>{});else play();
+ }catch(e){}
+}
 function startRestTimer(){
+ prepareRestTimerAudio();
  if($('#restTimerOverlay'))return;
  const overlay=document.createElement('div');overlay.id='restTimerOverlay';overlay.className='rest-timer-backdrop';
- overlay.innerHTML=`<section class="rest-timer-dialog" role="dialog" aria-modal="true" aria-labelledby="restTimerTitle"><h2 id="restTimerTitle">Set Arası<br>Dinlenme Süresi</h2><div class="rest-timer-ring" id="restTimerRing"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="rest-timer-track" cx="100" cy="100" r="86" pathLength="100"></circle><circle class="rest-timer-progress" id="restTimerProgress" cx="100" cy="100" r="86" pathLength="100"></circle></svg><strong id="restTimerValue">01:30</strong></div><button type="button" class="rest-timer-close" id="restTimerClose"><span aria-hidden="true">×</span> Kapat</button></section>`;
+ overlay.innerHTML=`<section class="rest-timer-dialog" role="dialog" aria-modal="true" aria-labelledby="restTimerTitle"><h2 id="restTimerTitle">Set Arası<br>Dinlenme Süresi</h2><div class="rest-timer-ring" id="restTimerRing"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="rest-timer-track" cx="100" cy="100" r="86" pathLength="100"></circle><circle class="rest-timer-progress" id="restTimerProgress" cx="100" cy="100" r="86" pathLength="100"></circle></svg><strong id="restTimerValue">01:30</strong></div><button type="button" class="rest-timer-close" id="restTimerClose">Kapat</button></section>`;
  document.body.appendChild(overlay);
  $('#restTimerClose').onclick=closeRestTimer;
  restTimerEndAt=Date.now()+90000;
@@ -186,7 +210,7 @@ function startRestTimer(){
   value.textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;
   progress.style.strokeDashoffset=String((90-remaining)/90*100);
   ring.classList.toggle('is-warning',remaining<=5);
-  if(remaining===0){clearInterval(restTimerInterval);restTimerInterval=null;if(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function')navigator.vibrate([300,150,300,150,500]);}
+  if(remaining===0){clearInterval(restTimerInterval);restTimerInterval=null;ring.classList.add('is-finished');const overlay=$('#restTimerOverlay');if(overlay)overlay.classList.add('is-finished');if(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function'){try{navigator.vibrate([300,150,300,150,500]);}catch(e){}}playRestTimerAlert();}
  };
  update();restTimerInterval=setInterval(update,200);
 }
