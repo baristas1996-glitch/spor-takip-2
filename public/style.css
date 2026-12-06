@@ -2341,5 +2341,9 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 /* Son ikon düzeltmesi: üst logo, özet kartındaki dambıl ile aynı açıda ve tek dönüşte gösterilir. */
 @media(max-width:680px) and (orientation:portrait){.mobile-brand-icon{transform:none!important}.mobile-brand-icon svg{transform:none!important}}
 
-/* Alt menü ikonları kendi SVG dolgu ve çizgi renklerini korur; yalnızca boyutlandırılır. */
-@media(max-width:680px){nav.mobile-tabs button span svg{fill:unset!important;stroke:unset!important}}
+/* Mobil marka ve alt menü SVG ikonları aynı ana ikon çizimlerini kullanır. */
+@media(max-width:680px){
+  .mobile-brand-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;line-height:0}
+  .mobile-brand-icon .app-icon-svg{display:block;width:36px;height:36px}
+  nav.mobile-tabs button span .app-icon-svg{display:block;width:26px;height:26px;fill:initial;stroke:initial}
+}
