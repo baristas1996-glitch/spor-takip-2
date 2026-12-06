@@ -2357,11 +2357,19 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
 
 /* Hacim ikonundaki KG etiketi daha ferah ve okunaklı. */
 .home-latest-stats .home-inline-icon .app-icon-svg text {
-  font-size: 8px !important;
-  letter-spacing: .7px !important;
+  font-size: 10px !important;
+  letter-spacing: .25px !important;
+  font-weight: 900 !important;
 }
 
 /* Alt menü ikonlarının dış çizgileri beyaz değil, ana sayfa ikonundaki turkuaz tonda. */
 nav.mobile-tabs button span .app-icon-svg [stroke="currentColor"] {
+  stroke: #078e87 !important;
+}
+nav.mobile-tabs button span .app-icon-svg {
+  color: #078e87 !important;
+}
+nav.mobile-tabs button span .app-icon-svg [stroke="#078f87"],
+nav.mobile-tabs button span .app-icon-svg [stroke="#079b91"] {
   stroke: #078e87 !important;
 }
