@@ -2353,3 +2353,15 @@ input,select,textarea{border:1px solid #bcc9d8;background:linear-gradient(180deg
   color: #9aa6b4 !important;
   opacity: 1 !important;
 }
+
+
+/* Hacim ikonundaki KG etiketi daha ferah ve okunaklı. */
+.home-latest-stats .home-inline-icon .app-icon-svg text {
+  font-size: 8px !important;
+  letter-spacing: .7px !important;
+}
+
+/* Alt menü ikonlarının dış çizgileri beyaz değil, ana sayfa ikonundaki turkuaz tonda. */
+nav.mobile-tabs button span .app-icon-svg [stroke="currentColor"] {
+  stroke: #078e87 !important;
+}
