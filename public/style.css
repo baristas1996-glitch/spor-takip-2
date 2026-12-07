@@ -2446,3 +2446,11 @@ nav.mobile-tabs button span .app-icon-svg [stroke="#079b91"] {
 .program-duration-chart{padding:12px 0;border-bottom:1px solid #e4eaf2}
 .program-duration-chart:last-child{border-bottom:0}
 .program-duration-chart h3{margin:0 0 8px;color:#142844;font-size:16px}
+
+/* Takvimde aynı güne ait her antrenmanı ayrı turkuaz noktayla göster */
+.calendar-day .calendar-workout-dots{display:flex;align-items:center;justify-content:center;gap:2px;min-height:7px;font-size:0;line-height:0;font-style:normal}
+.calendar-day .calendar-workout-dots span{display:block;width:4px;height:4px;border-radius:50%;background:#079f95}
+.calendar-day.selected .calendar-workout-dots span{background:#fff}
+.duration-program-filter{margin:10px 0 14px}
+.duration-program-filter select{width:100%;min-height:44px;border:1px solid #cbd7e5;border-radius:12px;padding:9px 12px;background:#fff;color:#142844;font:inherit}
+.stopwatch-icon{overflow:visible}
