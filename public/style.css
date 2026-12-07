@@ -2435,3 +2435,14 @@ nav.mobile-tabs button span .app-icon-svg [stroke="#079b91"] {
 .rest-timer-ring.is-finished strong{color:#d7192d}
 .rest-timer-backdrop.is-finished .rest-timer-dialog{animation:restTimerAlertPulse .7s ease-in-out 2}
 @keyframes restTimerAlertPulse{0%,100%{box-shadow:0 22px 70px rgba(3,22,39,.28)}50%{box-shadow:0 0 0 7px rgba(225,29,46,.18),0 22px 70px rgba(3,22,39,.28)}}
+
+/* Antrenman süresi geçmişi ve programa göre süre grafikleri */
+.history-duration-card,.progress-duration-section{margin-top:14px}
+.workout-duration-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #e4eaf2}
+.workout-duration-row:last-child{border-bottom:0}
+.workout-duration-row>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.workout-duration-row small{color:#718096}
+.workout-duration-row strong{color:#087f78;font-size:18px;white-space:nowrap}
+.program-duration-chart{padding:12px 0;border-bottom:1px solid #e4eaf2}
+.program-duration-chart:last-child{border-bottom:0}
+.program-duration-chart h3{margin:0 0 8px;color:#142844;font-size:16px}
