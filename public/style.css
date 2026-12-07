@@ -2454,3 +2454,16 @@ nav.mobile-tabs button span .app-icon-svg [stroke="#079b91"] {
 .duration-program-filter{margin:10px 0 14px}
 .duration-program-filter select{width:100%;min-height:44px;border:1px solid #cbd7e5;border-radius:12px;padding:9px 12px;background:#fff;color:#142844;font:inherit}
 .stopwatch-icon{overflow:visible}
+
+
+/* Son antrenman süresi kartında zaman değerini kart içinde tut */
+@media(max-width:680px){
+  .home-metrics .home-metric-duration{gap:5px!important;padding-left:6px!important;padding-right:5px!important;}
+  .home-metrics .home-metric-duration .home-metric-icon{flex:0 0 23px!important;width:23px!important;height:27px!important;}
+  .home-metrics .home-metric-duration .home-metric-icon svg{width:23px!important;height:23px!important;}
+  .home-metrics .home-metric-duration .home-metric-copy{flex:1 1 0!important;min-width:0!important;transform:translateX(-2px);}
+  .home-metrics .home-metric-duration .home-metric-copy strong{font-size:clamp(12px,3.55vw,15px)!important;letter-spacing:-.65px!important;white-space:nowrap!important;overflow:visible!important;}
+}
+
+/* Gelişim ekranındaki iki program/hareket seçicisinin yazı boyutu aynı */
+#repSelect,#durationProgramSelect{font-size:16px!important;}
