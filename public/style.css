@@ -2467,3 +2467,78 @@ nav.mobile-tabs button span .app-icon-svg [stroke="#079b91"] {
 
 /* Gelişim ekranındaki iki program/hareket seçicisinin yazı boyutu aynı */
 #repSelect,#durationProgramSelect{font-size:16px!important;}
+
+/* Ana sayfa: küçük takvim + son antrenman yerleşimi */
+.home-metrics-calendar{grid-template-columns:minmax(0,2fr) minmax(112px,1fr)!important;align-items:stretch}
+.home-mini-calendar{min-width:0;margin:0;padding:10px 11px;border-radius:17px;display:flex;flex-direction:column;justify-content:space-between}
+.home-mini-calendar-head{display:grid;grid-template-columns:27px 1fr 27px;align-items:center;gap:4px;margin-bottom:8px}
+.home-mini-calendar-head strong{text-align:center;text-transform:capitalize;color:#102b47;font-size:clamp(12px,3.2vw,16px);font-weight:850;white-space:nowrap}
+.home-mini-calendar-head button{width:27px;height:27px;padding:0!important;border:0!important;border-radius:8px!important;background:#e7f7f4!important;color:#07877f!important;font-size:24px!important;line-height:1!important;box-shadow:none!important}
+.home-mini-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.home-mini-day{min-width:0;min-height:58px;padding:4px 1px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #edf1f6!important;border-radius:10px!important;background:#f7f9fc!important;color:#203750!important;box-shadow:none!important}
+.home-mini-day small{font-size:clamp(8px,2vw,10px);font-weight:750;color:#758398}
+.home-mini-day b{font-size:clamp(11px,2.8vw,14px);line-height:1.1}
+.home-mini-day i{height:5px;min-height:5px;display:flex;align-items:center;justify-content:center;gap:2px;font-style:normal}
+.home-mini-day i span{width:4px;height:4px;border-radius:50%;background:#079f95}
+.home-mini-day i.no-dot{visibility:hidden}
+.home-mini-day.has-workout{background:#e0f7f3!important;border-color:#62cfc4!important;color:#087d76!important}
+.home-mini-day.selected{background:#0aa99e!important;border-color:#0aa99e!important;color:#fff!important}
+.home-mini-day.selected small{color:#e8fffc}
+.home-mini-day.selected i span{background:#fff}
+.home-mini-calendar-open{margin-top:7px;padding:4px 2px!important;min-height:25px;border:0!important;background:transparent!important;color:#087f78!important;font-size:11px!important;font-weight:800!important;box-shadow:none!important}
+.home-mini-calendar-open span{font-size:17px;margin-left:3px}
+.home-weight-metric{min-height:100%;justify-content:center;padding:10px 8px;gap:7px}
+.home-weight-metric .home-metric-icon{width:29px;height:29px;flex-basis:29px}
+.home-weight-metric .home-metric-icon svg{width:29px;height:29px}
+.home-weight-metric .home-metric-copy small{font-size:clamp(9px,2.4vw,11px)}
+.home-weight-metric .home-metric-copy strong{font-size:clamp(15px,4vw,21px);white-space:nowrap;letter-spacing:-.5px}
+.home-latest-extra{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #e1e8f1;color:#233a53;font-size:12px}
+.home-latest-extra>span{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
+.home-latest-extra .home-inline-icon{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;color:#079b91}
+.home-latest-extra .home-inline-icon svg{width:20px;height:20px}
+.home-latest-extra button{flex:0 0 auto;padding:5px 8px!important;border:1px solid #b9e5e0!important;border-radius:9px!important;background:#effbf9!important;color:#087d76!important;font-size:11px!important;font-weight:800!important;box-shadow:none!important}
+.home-latest-extra button span{font-size:16px;margin-left:2px}
+@media(max-width:680px){
+ .home-metrics-calendar{grid-template-columns:minmax(0,2fr) minmax(105px,.95fr)!important;gap:7px!important}
+ .home-mini-calendar{padding:8px 7px}
+ .home-mini-calendar-head{grid-template-columns:23px 1fr 23px;margin-bottom:6px}
+ .home-mini-calendar-head button{width:23px;height:24px;font-size:21px!important}
+ .home-mini-day{min-height:53px;border-radius:8px!important}
+ .home-mini-calendar-open{font-size:10px!important}
+ .home-weight-metric{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+ .home-weight-metric .home-metric-icon{width:31px;height:31px;flex:0 0 31px}
+ .home-weight-metric .home-metric-copy{align-items:center;text-align:center}
+ .home-latest-extra{align-items:flex-start;flex-direction:column;gap:7px;font-size:11px}
+ .home-latest-extra button{align-self:flex-end}
+}
+
+/* Takvim modalında günün antrenman kartları ve süre bilgisi */
+#modal .modal:has(.calendar-modal-head){width:min(100%,760px);max-height:min(92vh,920px);overflow:auto;padding:22px 20px}
+.calendar-day-detail{padding:0;overflow:hidden}
+.calendar-day-detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #e1e9f1}
+.calendar-day-detail-head h3{margin:0;font-size:18px}
+.calendar-day-detail-head>b{padding:5px 9px;border-radius:999px;background:#def7f3;color:#087f78;font-size:12px;white-space:nowrap}
+.calendar-workout-row{width:100%;display:flex;align-items:center;gap:10px;padding:13px 14px!important;border:0!important;border-bottom:1px solid #e6edf3!important;border-radius:0!important;background:#fff!important;text-align:left;box-shadow:none!important;color:#142844!important}
+.calendar-workout-row:last-child{border-bottom:0!important}
+.calendar-workout-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;color:#0aa99e}
+.calendar-workout-icon svg{width:34px;height:34px}
+.calendar-workout-copy{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;gap:4px}
+.calendar-workout-copy b{font-size:15px;line-height:1.25}
+.calendar-workout-copy small{color:#718196;font-size:12px}
+.calendar-workout-duration{display:flex;align-items:center;gap:5px;white-space:nowrap;color:#087f78}
+.calendar-workout-duration svg{width:23px;height:23px}
+.calendar-workout-duration b{font-size:14px;font-variant-numeric:tabular-nums}
+.calendar-workout-arrow{font-size:27px;color:#087f78;line-height:1}
+.calendar-no-workout{margin:0;padding:15px}
+@media(max-width:680px){
+ #modal .modal:has(.calendar-modal-head){width:calc(100vw - 28px);max-height:88vh;padding:18px 14px}
+ .calendar-workout-row{gap:7px;padding:11px 9px!important}
+ .calendar-workout-icon{width:29px;height:29px;flex-basis:29px}
+ .calendar-workout-icon svg{width:28px;height:28px}
+ .calendar-workout-copy b{font-size:13px}
+ .calendar-workout-copy small{font-size:10px}
+ .calendar-workout-duration{gap:3px}
+ .calendar-workout-duration svg{width:18px;height:18px}
+ .calendar-workout-duration b{font-size:11px}
+ .calendar-workout-arrow{font-size:23px}
+}
