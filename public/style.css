@@ -2669,3 +2669,78 @@ body.modal-page-locked{position:fixed!important;left:0!important;right:0!importa
  .home-latest .home-latest-label .home-inline-icon svg{width:15px!important;height:15px!important}
  .home-latest .home-latest-stats>div>b{font-size:11px!important}
 }
+
+
+/* Ana sayfa: Son antrenman metriklerini dikey telefonda tek yatay satırda göster. */
+@media (max-width: 760px) {
+  .home-latest .home-latest-stats {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-flow: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    width: 100% !important;
+  }
+  /* HTML'deki ayırıcılar grid hücresi kaplamasın; dört metrik yan yana kalsın. */
+  .home-latest .home-latest-stats > i {
+    display: none !important;
+  }
+  .home-latest .home-latest-stats > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    gap: 4px !important;
+    padding: 0 2px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+  .home-latest .home-latest-stats .home-latest-label {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+    font-size: clamp(8px, 2.45vw, 10px) !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+  }
+  .home-latest .home-latest-stats .home-latest-label .home-inline-icon,
+  .home-latest .home-latest-stats .home-latest-label .home-inline-icon svg {
+    width: 15px !important;
+    height: 15px !important;
+    flex: 0 0 15px !important;
+  }
+  .home-latest .home-latest-stats > div > b {
+    display: block !important;
+    max-width: 100% !important;
+    font-size: clamp(10px, 2.8vw, 12px) !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  /* Hacim ve süre ikonlarının dış konturları diğer turkuaz ikonlarla aynı olsun. */
+  .home-latest .home-latest-stats .home-inline-icon .app-icon-svg {
+    color: #079b91 !important;
+  }
+  .home-latest .home-latest-stats .home-inline-icon .app-icon-svg[viewBox="0 0 48 48"] [stroke="currentColor"] {
+    stroke: #079b91 !important;
+  }
+}
+@media (max-width: 390px) {
+  .home-latest .home-latest-stats .home-latest-label {
+    font-size: 8px !important;
+    gap: 2px !important;
+  }
+  .home-latest .home-latest-stats .home-latest-label .home-inline-icon,
+  .home-latest .home-latest-stats .home-latest-label .home-inline-icon svg {
+    width: 13px !important;
+    height: 13px !important;
+    flex-basis: 13px !important;
+  }
+  .home-latest .home-latest-stats > div > b {
+    font-size: 10px !important;
+  }
+}
