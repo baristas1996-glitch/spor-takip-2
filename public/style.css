@@ -2561,3 +2561,30 @@ nav.mobile-tabs button span .app-icon-svg [stroke="#079b91"] {
  .home-mini-calendar-head .home-calendar-open-icon svg{width:16px;height:16px}
  .home-latest .latest-duration{font-size:11px!important;white-space:normal!important}
 }
+
+
+/* Son istekler: mini takvim sıkı yerleşim, eşit kart hizası ve süre satırı */
+.home-metrics-calendar{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(112px,1fr)!important;align-items:stretch!important;gap:8px!important;}
+.home-metrics-calendar>.home-mini-calendar,.home-metrics-calendar>.home-weight-metric{height:100%!important;min-height:0!important;align-self:stretch!important;box-sizing:border-box!important;margin:0!important;}
+.home-mini-calendar{justify-content:flex-start!important;gap:0!important;}
+.home-mini-calendar-head{margin:0 0 4px!important;gap:3px!important;}
+.home-mini-calendar-days{margin-top:0!important;align-content:start!important;}
+.home-mini-day{min-height:52px!important;}
+.home-weight-metric{min-height:0!important;}
+.home-latest .home-section-title .latest-duration{display:flex!important;flex-direction:row!important;align-items:center!important;gap:5px!important;white-space:nowrap!important;margin-top:2px!important;}
+.home-latest .home-section-title .latest-duration .home-inline-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 18px!important;width:18px!important;height:18px!important;margin:0!important;}
+.home-latest .home-section-title .latest-duration .home-inline-icon svg{width:18px!important;height:18px!important;display:block!important;}
+.calendar-workout-row{padding:8px 12px!important;min-height:0!important;gap:0!important;}
+.calendar-workout-copy{gap:2px!important;}
+.calendar-workout-copy b{font-size:14px!important;line-height:1.2!important;}
+.calendar-workout-copy small{font-size:11px!important;line-height:1.25!important;white-space:normal!important;}
+@media(max-width:680px){
+ .home-metrics-calendar{grid-template-columns:minmax(0,2fr) minmax(105px,.95fr)!important;gap:7px!important;}
+ .home-mini-calendar{padding:8px 7px!important;}
+ .home-mini-calendar-head{margin-bottom:3px!important;}
+ .home-mini-day{min-height:49px!important;gap:2px!important;}
+ .home-latest .home-section-title .latest-duration{font-size:11px!important;white-space:nowrap!important;}
+ .calendar-workout-row{padding:8px 9px!important;}
+ .calendar-workout-copy b{font-size:13px!important;}
+ .calendar-workout-copy small{font-size:10px!important;}
+}
