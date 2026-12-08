@@ -2588,3 +2588,9 @@ nav.mobile-tabs button span .app-icon-svg [stroke="#079b91"] {
  .calendar-workout-copy b{font-size:13px!important;}
  .calendar-workout-copy small{font-size:10px!important;}
 }
+
+
+/* Takvim penceresi açıkken arka sayfanın kaymasını engelle; yalnızca modal kaydırılsın. */
+body.modal-page-locked{position:fixed!important;left:0!important;right:0!important;width:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+#modal .calendar-backdrop{overflow:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important}
+#modal .calendar-scroll-modal{overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;max-height:calc(100dvh - 36px)!important}

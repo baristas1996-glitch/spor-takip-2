@@ -242,8 +242,11 @@ function updateMovementGraph(name,metric){
  const subtitle=$('#progressSubtitle');if(subtitle)subtitle.textContent='Son 7 antrenman kaydı';
  $('#repResult').innerHTML=points.length?movementChart(points.map(p=>({d:p.d,v:p[key]})),unit):'Bu hareket için henüz kayıt yok.';
 }
-function modal(html){let root=$('#modal');if(!root){root=document.createElement('div');root.id='modal';document.body.appendChild(root)}root.innerHTML=`<div class="backdrop"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;root.onclick=e=>{if(e.target.classList.contains('backdrop'))root.innerHTML=''}}
-function close(){ $('#modal').innerHTML=''}
+let modalScrollLockY=0;
+function lockModalPageScroll(){if(document.body.classList.contains('modal-page-locked'))return;modalScrollLockY=window.scrollY||document.documentElement.scrollTop||0;document.body.classList.add('modal-page-locked');document.body.style.top=`-${modalScrollLockY}px`}
+function unlockModalPageScroll(){if(!document.body.classList.contains('modal-page-locked'))return;document.body.classList.remove('modal-page-locked');document.body.style.top='';window.scrollTo(0,modalScrollLockY)}
+function modal(html){let root=$('#modal');if(!root){root=document.createElement('div');root.id='modal';document.body.appendChild(root)}const isCalendar=String(html).includes('calendar-modal-head');if(isCalendar){lockModalPageScroll();root.dataset.pageScrollLocked='1'}else{unlockModalPageScroll();delete root.dataset.pageScrollLocked}root.innerHTML=`<div class="backdrop ${isCalendar?'calendar-backdrop':''}"><div class="modal ${isCalendar?'calendar-scroll-modal':''}" role="dialog" aria-modal="true">${html}</div></div>`;root.onclick=e=>{if(e.target.classList.contains('backdrop'))close()}}
+function close(){const root=$('#modal');if(root)root.innerHTML='';if(root?.dataset.pageScrollLocked==='1'){delete root.dataset.pageScrollLocked;unlockModalPageScroll()}}
 
 function workoutCalendarModal(monthDate=new Date(),selectedDate=''){
  const month=new Date(monthDate.getFullYear(),monthDate.getMonth(),1);
@@ -338,7 +341,7 @@ function account(){
  modal(`<h2>Bulut Hesabı</h2>${token?`<p>Giriş yapıldı: ${esc(username)}</p><p class="muted">Verilerin bulut hesabınla eşitlenir.</p><div class="modal-actions"><button id="sync">Şimdi eşitle</button><button class="danger" id="logout">Çıkış</button></div>`:`<div class="field"><label>Kullanıcı adı</label><input id="au" autocomplete="username"></div><div class="field"><label>Şifre</label><input id="ap" type="password" autocomplete="current-password"></div><div id="accountStatus" class="account-status" role="status"></div><div class="modal-actions"><button class="secondary" id="login">Giriş yap</button><button id="register">Kayıt ol</button></div>`}<button class="secondary wide" id="close">Kapat</button>`);
  $('#close').onclick=close;
  if(token){
-  $('#sync').onclick=async()=>{let b=$('#sync');b.disabled=true;b.textContent='Eşitleniyor…';try{await syncUp(false);toast('Bulut verileri başarıyla eşitlendi.')}catch(e){toast('Bulut eşitleme başarısız: '+e.message)}finally{if($('#sync')){$('#sync').disabled=false;$('#sync').textContent='Şimdi eşitle'}}};
+  $('#sync').onclick=async()=>{let b=$('#sync');b.disabled=true;b.textContent='Eşitleniyor…';try{await syncUp(false);close();toast('Bulut verileri başarıyla eşitlendi.')}catch(e){toast('Bulut eşitleme başarısız: '+e.message);if($('#sync')){$('#sync').disabled=false;$('#sync').textContent='Şimdi eşitle'}}};
   $('#logout').onclick=()=>{token='';username='';state=seed();draft=null;tab='home';localStorage.removeItem('st2_token');localStorage.removeItem('st2_user');close();render()};
  }else{
   ['login','register'].forEach(kind=>{
