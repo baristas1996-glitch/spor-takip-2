@@ -2608,7 +2608,7 @@ body.modal-page-locked{position:fixed!important;left:0!important;right:0!importa
 .history-program small{font-size:11px;color:#718196}
 .history-entry-heading .chevron{font-size:22px;line-height:1;text-align:center;transition:transform .18s ease}
 .history-entry[open] .history-entry-heading .chevron{transform:rotate(180deg)}
-.history-entry-metrics{display:grid;width:100%;box-sizing:border-box;grid-template-columns:repeat(4,minmax(0,1fr));padding:7px 5px 8px;gap:0;overflow:hidden}
+.history-entry-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:7px 5px 8px;gap:0}
 .history-entry-metrics>div{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:1px 3px;border-right:1px solid #dbe4ec;text-align:center}
 .history-entry-metrics>div:last-child{border-right:0}
 .history-entry-metrics span{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#65788e;font-weight:650;white-space:nowrap}
@@ -2627,9 +2627,29 @@ body.modal-page-locked{position:fixed!important;left:0!important;right:0!importa
  .history-entry-heading .history-date{font-size:12px}
  .history-program{padding-left:8px}
  .history-program b{font-size:12px}
- .history-entry-metrics{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 2px 7px}
+ .history-entry-metrics{padding:6px 2px 7px}
  .history-entry-metrics>div{padding:2px 2px}
  .history-entry-metrics span{font-size:9px;gap:2px}
  .history-entry-metrics span svg{width:14px;height:14px;flex-basis:14px}
  .history-entry-metrics b{font-size:12px}
+}
+
+
+/* Dikey telefon düzeni: metrik sırası Hareket, Set, Hacim, Süre; yatay kaydırma yok. */
+@media (max-width: 680px) {
+  .history-table-card { width:100%; max-width:100%; min-width:0!important; box-sizing:border-box!important; overflow:hidden!important; }
+  .history-table-card .history-entry,
+  .history-table-card .history-entry > summary,
+  .history-table-card .history-entry-metrics { min-width:0!important; width:100%!important; max-width:100%!important; box-sizing:border-box!important; }
+  .history-table-card .history-entry-metrics { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important; gap:0!important; padding:7px 1px 8px!important; }
+  .history-table-card .history-entry-metrics > div { min-width:0!important; padding:1px 1px!important; gap:3px!important; overflow:hidden!important; }
+  .history-table-card .history-entry-metrics span { display:flex!important; flex-direction:row!important; align-items:center!important; justify-content:center!important; gap:2px!important; min-width:0!important; white-space:nowrap!important; font-size:clamp(8px,2.45vw,10px)!important; line-height:1.15!important; }
+  .history-table-card .history-entry-metrics span svg { width:clamp(11px,3.2vw,14px)!important; height:clamp(11px,3.2vw,14px)!important; flex:0 0 clamp(11px,3.2vw,14px)!important; }
+  .history-table-card .history-entry-metrics b { max-width:100%!important; font-size:clamp(10px,3.15vw,13px)!important; line-height:1.2!important; text-align:center!important; overflow-wrap:anywhere!important; }
+}
+@media (max-width:360px) {
+  .history-table-card { padding:10px!important; }
+  .history-table-card .history-entry-metrics span { font-size:8px!important; gap:1px!important; }
+  .history-table-card .history-entry-metrics span svg { width:11px!important; height:11px!important; flex-basis:11px!important; }
+  .history-table-card .history-entry-metrics b { font-size:10px!important; }
 }
