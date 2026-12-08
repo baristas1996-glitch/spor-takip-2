@@ -2653,3 +2653,19 @@ body.modal-page-locked{position:fixed!important;left:0!important;right:0!importa
   .history-table-card .history-entry-metrics span svg { width:11px!important; height:11px!important; flex-basis:11px!important; }
   .history-table-card .history-entry-metrics b { font-size:10px!important; }
 }
+
+/* Ana sayfa son antrenman metrikleri: dikey telefonda 4 eşit sütun. */
+.home-latest .home-latest-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important;gap:0!important;margin-top:11px!important;padding-top:9px!important}
+.home-latest .home-latest-stats>div{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:0 2px!important;white-space:normal!important;text-align:center!important}
+.home-latest .home-latest-stats>i{display:block!important;width:1px!important;height:32px!important;align-self:center!important;flex:none!important;background:#c8d5e4!important}
+.home-latest .home-latest-label{display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;color:#30445e!important;font-size:clamp(9px,2.6vw,11px)!important;line-height:1.15!important;white-space:nowrap!important}
+.home-latest .home-latest-label .home-inline-icon{width:18px!important;height:18px!important;flex:0 0 18px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:0!important}
+.home-latest .home-latest-label .home-inline-icon svg{display:block!important;width:18px!important;height:18px!important}
+.home-latest .home-latest-stats>div>b{display:block!important;max-width:100%!important;font-size:clamp(11px,3.1vw,14px)!important;line-height:1.2!important;white-space:nowrap!important;overflow-wrap:normal!important;color:#091d39!important;font-variant-numeric:tabular-nums!important}
+@media(max-width:390px){
+ .home-latest .home-latest-stats{margin-top:9px!important;padding-top:8px!important}
+ .home-latest .home-latest-label{font-size:8px!important;gap:2px!important}
+ .home-latest .home-latest-label .home-inline-icon{width:15px!important;height:15px!important;flex-basis:15px!important}
+ .home-latest .home-latest-label .home-inline-icon svg{width:15px!important;height:15px!important}
+ .home-latest .home-latest-stats>div>b{font-size:11px!important}
+}
