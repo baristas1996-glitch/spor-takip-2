@@ -2542,3 +2542,22 @@ nav.mobile-tabs button span .app-icon-svg [stroke="#079b91"] {
  .calendar-workout-duration b{font-size:11px}
  .calendar-workout-arrow{font-size:23px}
 }
+
+
+/* Ana sayfa takvim ikonuyla açılır; takvim ve kilo kartları aynı dış ölçüde kalır */
+.home-metrics-calendar{align-items:stretch!important;grid-auto-rows:1fr}
+.home-metrics-calendar>.home-mini-calendar,.home-metrics-calendar>.home-weight-metric{height:100%;min-height:0;align-self:stretch;box-sizing:border-box}
+.home-mini-calendar-head{grid-template-columns:27px 27px minmax(0,1fr) 27px!important}
+.home-mini-calendar-head .home-calendar-open-icon{display:grid;place-items:center;width:27px;height:27px;padding:4px!important;border:1px solid #b9e8e2!important;border-radius:9px!important;background:#e2f8f5!important;color:#07877f!important;box-shadow:none!important}
+.home-mini-calendar-head .home-calendar-open-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.home-mini-calendar-head .home-calendar-open-icon:active{background:#c9f1ec!important;transform:scale(.96)}
+.latest-duration{display:flex!important;align-items:center;gap:5px;margin-top:5px!important;color:#30445e!important;font-size:12px!important;line-height:1.25}
+.latest-duration .home-inline-icon{width:17px;height:17px;flex:0 0 17px}
+.latest-duration .home-inline-icon svg{width:17px;height:17px}
+.latest-duration b{font-weight:800}
+@media(max-width:680px){
+ .home-mini-calendar-head{grid-template-columns:23px 23px minmax(0,1fr) 23px!important}
+ .home-mini-calendar-head .home-calendar-open-icon{width:23px;height:24px;padding:3px!important;border-radius:7px!important}
+ .home-mini-calendar-head .home-calendar-open-icon svg{width:16px;height:16px}
+ .home-latest .latest-duration{font-size:11px!important;white-space:normal!important}
+}
