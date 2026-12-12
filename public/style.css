@@ -2922,3 +2922,27 @@ body.modal-page-locked{position:fixed!important;left:0!important;right:0!importa
  .program-compare-card .program-compare-table .compare-delta{gap:4px;font-size:9px}
  .program-compare-card .program-compare-table .compare-change-set{padding:5px 7px}
 }
+
+/* Gelişim > Program Karşılaştırma: daha sıkı dikey aralıklar */
+.program-compare-card .program-compare-table{border-spacing:0 3px}
+.program-compare-card .program-compare-table tbody.compare-exercise-card th,
+.program-compare-card .program-compare-table tbody.compare-exercise-card td{padding:4px 4px}
+.program-compare-card .program-compare-table tbody.compare-exercise-card tr.compare-exercise-row th{padding:5px 6px}
+.program-compare-card .program-compare-table tbody.compare-exercise-card tr.compare-delta-row td{padding:3px 6px 4px}
+.program-compare-card .program-compare-table .compare-set-list{gap:3px}
+.program-compare-card .program-compare-table .compare-set-line{min-height:29px;padding:4px 4px;border-radius:9px}
+.program-compare-card .program-compare-table .compare-set-number{padding:4px 4px;border-radius:7px}
+.program-compare-card .program-compare-table .compare-delta{gap:4px;padding:0;line-height:1.2}
+.program-compare-card .program-compare-table .compare-change-set{padding:4px 7px}
+@media(max-width:420px){
+ .program-compare-card .program-compare-table{border-spacing:0 2px}
+ .program-compare-card .program-compare-table tbody.compare-exercise-card th,
+ .program-compare-card .program-compare-table tbody.compare-exercise-card td{padding:3px 2px}
+ .program-compare-card .program-compare-table tbody.compare-exercise-card tr.compare-exercise-row th{padding:4px 3px}
+ .program-compare-card .program-compare-table tbody.compare-exercise-card tr.compare-delta-row td{padding:2px 3px 3px}
+ .program-compare-card .program-compare-table .compare-set-list{gap:2px}
+ .program-compare-card .program-compare-table .compare-set-line{min-height:26px;padding:3px 2px}
+ .program-compare-card .program-compare-table .compare-set-number{padding:3px 2px}
+ .program-compare-card .program-compare-table .compare-delta{gap:3px;font-size:8px}
+ .program-compare-card .program-compare-table .compare-change-set{padding:3px 5px}
+}
