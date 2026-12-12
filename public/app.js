@@ -145,14 +145,15 @@ function comparisonChange(a,b){
  if(!a||!b)return '<span class="compare-neutral">—</span>';
  const count=Math.max(a.sets.length,b.sets.length),parts=[];
  for(let i=0;i<count;i++){
-  const x=a.sets[i],y=b.sets[i];
-  if(!x||!y){parts.push(`<span class="${y?'compare-up':'compare-down'}">${i+1}. set ${y?'eklendi':'çıkarıldı'}</span>`);continue;}
+  const x=a.sets[i],y=b.sets[i],label=`${i+1}. Set:`;
+  if(!x||!y){parts.push(`<span class="compare-change-set ${y?'has-increase':'has-decrease'}"><b>${label}</b><strong class="${y?'compare-up':'compare-down'}">${y?'↑ Set eklendi':'↓ Set çıkarıldı'}</strong></span>`);continue;}
   const changes=[];
-  if(x.reps!==y.reps){const d=y.reps-x.reps;changes.push(`${d>0?'↑':'↓'} ${Math.abs(d)} ${a.timeBased||b.timeBased?'sn':'tekrar'}`)}
-  if(!a.timeBased&&!b.timeBased&&x.kg!==y.kg){const d=y.kg-x.kg;changes.push(`${d>0?'↑':'↓'} ${Math.abs(d)} kg`)}
-  if(changes.length)parts.push(`<span class="${changes.some(v=>v.startsWith('↑'))&&!changes.some(v=>v.startsWith('↓'))?'compare-up':changes.some(v=>v.startsWith('↓'))&&!changes.some(v=>v.startsWith('↑'))?'compare-down':'compare-mixed'}">${i+1}. set: ${changes.join(' · ')}</span>`);
+  if(x.reps!==y.reps){const d=y.reps-x.reps;changes.push(`<strong class="${d>0?'compare-up':'compare-down'}">${d>0?'↑':'↓'} ${Math.abs(d)} ${a.timeBased||b.timeBased?'sn':'tekrar'}</strong>`)}
+  if(!a.timeBased&&!b.timeBased&&x.kg!==y.kg){const d=y.kg-x.kg;changes.push(`<strong class="${d>0?'compare-up':'compare-down'}">${d>0?'↑':'↓'} ${Math.abs(d)} kg</strong>`)}
+  if(changes.length)parts.push(`<span class="compare-change-set"> <b>${label}</b> ${changes.join('<i aria-hidden="true">·</i>')}</span>`);
+  else parts.push(`<span class="compare-change-set no-change"><b>${label}</b><strong class="compare-neutral">= Değişiklik yok</strong></span>`);
  }
- return parts.length?parts.join(''):'<span class="compare-neutral">= Değişim yok</span>';
+ return parts.length?parts.join(''):'<span class="compare-neutral">= Değişiklik yok</span>';
 }
 function comparisonResultHtml(workoutA,workoutB,programNameA,programNameB){
  if(!workoutA||!workoutB)return '<div class="empty">İki program ve tarih seçip Karşılaştır butonuna bas.</div>';

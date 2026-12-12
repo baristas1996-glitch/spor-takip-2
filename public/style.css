@@ -2776,7 +2776,6 @@ body.modal-page-locked{position:fixed!important;left:0!important;right:0!importa
 .compare-number{display:inline-block;min-width:24px;padding:2px 3px}
 .compare-up{color:#079b48;font-weight:850;white-space:normal}
 .compare-down{color:#d34b4b;font-weight:850;white-space:normal}
-.compare-mixed{color:#9a7400;font-weight:800;white-space:normal}
 .compare-neutral{color:#8493a3;font-weight:750;white-space:normal}
 .compare-missing,.compare-empty{color:#8996a5}
 .compare-empty{text-align:center!important;padding:16px!important}
@@ -2844,7 +2843,15 @@ body.modal-page-locked{position:fixed!important;left:0!important;right:0!importa
 .program-compare-table .compare-exercise-row td{border-bottom:0}
 .program-compare-table .compare-delta-row td{padding:2px 5px 8px;border-top:0;border-bottom:1px solid #dce5ee;background:#fff}
 .program-compare-table .compare-delta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;width:100%;min-width:0;padding:6px 8px;border-radius:9px;background:linear-gradient(100deg,#e4f8f4,#d8f4ef);font-size:clamp(9px,2.45vw,11px);line-height:1.3;text-align:center;overflow-wrap:anywhere}
-.program-compare-table .compare-delta>span{display:inline-block;margin:0;overflow-wrap:anywhere}
+.program-compare-table .compare-delta>span{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;margin:0;overflow-wrap:anywhere}
+.program-compare-table .compare-change-set{padding:3px 7px;border-radius:7px;background:#f1f5f8;border:1px solid #dce5eb}
+.program-compare-table .compare-change-set b{color:#425466;font-weight:850}
+.program-compare-table .compare-change-set strong{font-weight:900}
+.program-compare-table .compare-change-set i{color:#91a0ad;font-style:normal;font-weight:700}
+.program-compare-table .compare-change-set.no-change{background:#edf1f4;border-color:#d9e0e6}
+.program-compare-table .compare-change-set .compare-up{color:#078b43}
+.program-compare-table .compare-change-set .compare-down{color:#d33f46}
+.program-compare-table .compare-change-set .compare-neutral{color:#7d8995}
 .program-compare-table .compare-delta-row:last-child td{border-bottom:0}
 .program-compare-table .compare-empty{padding:14px!important}
 @media(max-width:420px){
