@@ -168,7 +168,10 @@ function comparisonResultHtml(workoutA,workoutB,programNameA,programNameB){
  };
  const rows=keys.map(k=>{
   const a=mapA.get(k),b=mapB.get(k),sa=a?comparisonExerciseSummary(a):null,sb=b?comparisonExerciseSummary(b):null;
-  return `<tr class="compare-exercise-row"><th scope="row">${esc(a?.name||b?.name||'Hareket')}</th><td>${setLines(a)}</td><td>${setLines(b)}</td></tr><tr class="compare-delta-row"><td colspan="3"><div class="compare-delta">${comparisonChange(sa,sb)}</div></td></tr>`;
+  // Değişim her zaman eski tarihten yeni tarihe hesaplanır; ekrandaki sütun sırası değişmez.
+  const olderIsA=String(workoutA.date||'')<=String(workoutB.date||'');
+  const olderSummary=olderIsA?sa:sb,newerSummary=olderIsA?sb:sa;
+  return `<tr class="compare-exercise-row"><th scope="row">${esc(a?.name||b?.name||'Hareket')}</th><td>${setLines(a)}</td><td>${setLines(b)}</td></tr><tr class="compare-delta-row"><td colspan="3"><div class="compare-delta">${comparisonChange(olderSummary,newerSummary)}</div></td></tr>`;
  }).join('');
  const nameA=programNameA||workoutA.name||'Program';
  const nameB=programNameB||workoutB.name||'Program';
