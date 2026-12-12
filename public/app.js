@@ -137,37 +137,37 @@ function comparisonSideHtml(side){
 }
 function comparisonExerciseSummary(exercise){
  const rows=Array.isArray(exercise?.sets)?exercise.sets:[];
- const valid=rows.filter(s=>(Number(s?.reps)||0)>0||(Number(s?.kg)||0)>0);
- const last=valid.at(-1)||rows.at(-1)||{};
- const reps=Number(last?.reps)||0,kg=Number(last?.kg)||0;
- return {setCount:rows.length,reps,kg,timeBased:isTimeBasedExercise(exercise?.name)};
+ return {sets:rows.map((s,i)=>({number:i+1,reps:Number(s?.reps)||0,kg:Number(s?.kg)||0})),timeBased:isTimeBasedExercise(exercise?.name)};
 }
 function comparisonChange(a,b){
  if(!a||!b)return '<span class="compare-neutral">—</span>';
- const parts=[];
- if(a.setCount!==b.setCount){const d=b.setCount-a.setCount;parts.push(`${d>0?'↑':'↓'} ${Math.abs(d)} set`)}
- if(a.reps!==b.reps){const d=b.reps-a.reps;parts.push(`${d>0?'↑':'↓'} ${Math.abs(d)} ${a.timeBased||b.timeBased?'sn':'tekrar'}`)}
- if(!a.timeBased&&!b.timeBased&&a.kg!==b.kg){const d=b.kg-a.kg;parts.push(`${d>0?'↑':'↓'} ${Math.abs(d)} kg`)}
- if(!parts.length)return '<span class="compare-neutral">= Değişim yok</span>';
- const positive=parts.some(x=>x.startsWith('↑'));
- const negative=parts.some(x=>x.startsWith('↓'));
- return `<span class="${positive&&!negative?'compare-up':negative&&!positive?'compare-down':'compare-mixed'}">${parts.join(' · ')}</span>`;
+ const count=Math.max(a.sets.length,b.sets.length),parts=[];
+ for(let i=0;i<count;i++){
+  const x=a.sets[i],y=b.sets[i];
+  if(!x||!y){parts.push(`<span class="${y?'compare-up':'compare-down'}">${i+1}. set ${y?'eklendi':'çıkarıldı'}</span>`);continue;}
+  const changes=[];
+  if(x.reps!==y.reps){const d=y.reps-x.reps;changes.push(`${d>0?'↑':'↓'} ${Math.abs(d)} ${a.timeBased||b.timeBased?'sn':'tekrar'}`)}
+  if(!a.timeBased&&!b.timeBased&&x.kg!==y.kg){const d=y.kg-x.kg;changes.push(`${d>0?'↑':'↓'} ${Math.abs(d)} kg`)}
+  if(changes.length)parts.push(`<span class="${changes.some(v=>v.startsWith('↑'))&&!changes.some(v=>v.startsWith('↓'))?'compare-up':changes.some(v=>v.startsWith('↓'))&&!changes.some(v=>v.startsWith('↑'))?'compare-down':'compare-mixed'}">${i+1}. set: ${changes.join(' · ')}</span>`);
+ }
+ return parts.length?parts.join(''):'<span class="compare-neutral">= Değişim yok</span>';
 }
 function comparisonResultHtml(workoutA,workoutB){
  if(!workoutA||!workoutB)return '<div class="empty">İki program ve tarih seçip Karşılaştır butonuna bas.</div>';
  const mapA=new Map((workoutA.exercises||[]).map(e=>[String(e.name||'').trim().toLocaleLowerCase('tr'),e]));
  const mapB=new Map((workoutB.exercises||[]).map(e=>[String(e.name||'').trim().toLocaleLowerCase('tr'),e]));
  const keys=[...new Set([...mapA.keys(),...mapB.keys()])];
- const cell=(exercise)=>{
+ const setLines=(exercise)=>{
   if(!exercise)return '<span class="compare-missing">—</span>';
-  const x=comparisonExerciseSummary(exercise);
-  return `<span class="compare-number">${x.setCount}</span><span class="compare-number">${x.reps||'—'}${x.timeBased?' sn':''}</span><span class="compare-number">${x.timeBased?'—':x.kg?`${x.kg} kg`:'—'}</span>`;
+  const summary=comparisonExerciseSummary(exercise);
+  if(!summary.sets.length)return '<span class="compare-missing">Set kaydı yok</span>';
+  return `<div class="compare-set-list">${summary.sets.map(s=>`<div class="compare-set-line"><b>${s.number}.</b><span>${s.reps||'—'} ${summary.timeBased?'sn':'tekrar'}</span><span>${summary.timeBased||!s.kg?'—':`${s.kg} kg`}</span></div>`).join('')}</div>`;
  };
  const rows=keys.map(k=>{
   const a=mapA.get(k),b=mapB.get(k),sa=a?comparisonExerciseSummary(a):null,sb=b?comparisonExerciseSummary(b):null;
-  return `<tr><th scope="row">${esc(a?.name||b?.name||'Hareket')}</th><td class="compare-values">${cell(a)}</td><td class="compare-values">${cell(b)}</td><td class="compare-delta">${comparisonChange(sa,sb)}</td></tr>`;
+  return `<tr><th scope="row">${esc(a?.name||b?.name||'Hareket')}</th><td>${setLines(a)}</td><td>${setLines(b)}</td><td class="compare-delta">${comparisonChange(sa,sb)}</td></tr>`;
  }).join('');
- return `<div class="program-compare-result"><h3>${esc(workoutA.name||'Program')} Karşılaştırması</h3><div class="program-compare-table-wrap"><table class="program-compare-table"><thead><tr><th rowspan="2">Hareket</th><th colspan="3">${date(workoutA.date)}</th><th colspan="3">${date(workoutB.date)}</th><th rowspan="2">Değişim</th></tr><tr><th>Set</th><th>Tekrar</th><th>Ağırlık</th><th>Set</th><th>Tekrar</th><th>Ağırlık</th></tr></thead><tbody>${rows||'<tr><td colspan="8" class="compare-empty">Bu antrenmanlarda hareket kaydı yok.</td></tr>'}</tbody></table></div></div>`;
+ return `<div class="program-compare-result"><h3>${esc(workoutA.name||'Program')} Karşılaştırması</h3><div class="program-compare-table-wrap"><table class="program-compare-table"><colgroup><col class="compare-col-exercise"><col class="compare-col-date"><col class="compare-col-date"><col class="compare-col-change"></colgroup><thead><tr><th>Hareket</th><th>${date(workoutA.date)}</th><th>${date(workoutB.date)}</th><th>Değişim</th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="compare-empty">Bu antrenmanlarda hareket kaydı yok.</td></tr>'}</tbody></table></div></div>`;
 }
 function bindProgramComparison(){
  const programA=$('#comparePrograma'),programB=$('#compareProgramb'),dateA=$('#compareDatea'),dateB=$('#compareDateb'),button=$('#compareWorkoutsButton'),result=$('#compareWorkoutsResult');
