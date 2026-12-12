@@ -4,6 +4,7 @@ const EXERCISE_CATEGORIES=['Omuz','Biceps','Triceps','Göğüs','Sırt','Bacak',
 const APP_ICONS={
  workout:'<svg class="app-icon-svg" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="dumbbellFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ff3e8"/><stop offset="1" stop-color="#13aa9f"/></linearGradient></defs><g transform="rotate(-24 24 24)" stroke="#078e87" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24h20" stroke-width="5"/><rect x="4" y="15" width="8" height="18" rx="4" fill="url(#dumbbellFill)"/><rect x="12" y="10" width="8" height="28" rx="4" fill="#23c5b8"/><rect x="28" y="10" width="8" height="28" rx="4" fill="#23c5b8"/><rect x="36" y="15" width="8" height="18" rx="4" fill="url(#dumbbellFill)"/></g></svg>',
  programs:'<svg class="app-icon-svg" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="37" rx="7" fill="#dff8f4" stroke="currentColor" stroke-width="3.4"/><path d="M17 8V6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2" fill="#8ce7dc" stroke="currentColor" stroke-width="3.2"/><path d="m14 20 3 3 5-6m3 4h9m-20 9 3 3 5-6m3 4h9" fill="none" stroke="#079b91" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ calendar:'<svg class="app-icon-svg" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="7" fill="#dff7f3" stroke="currentColor" stroke-width="3.5"/><path d="M14 5v9M34 5v9M6 18h36" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M15 26h5m8 0h5M15 34h5m8 0h5" stroke="#079b91" stroke-width="3.2" stroke-linecap="round"/></svg>',
  history:'<svg class="app-icon-svg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#dff7f3" stroke="currentColor" stroke-width="3.8"/><circle cx="24" cy="24" r="14" fill="#f7fffd" opacity=".75"/><path d="M24 12v13l9 6" fill="none" stroke="#078f87" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.8" fill="#16b9ad"/></svg>',
  progress:'<svg class="app-icon-svg" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="29" width="9" height="14" rx="4" fill="#a5eee5" stroke="currentColor" stroke-width="2.4"/><rect x="19" y="21" width="9" height="22" rx="4" fill="#54d5c8" stroke="currentColor" stroke-width="2.4"/><rect x="33" y="11" width="9" height="32" rx="4" fill="#16b5aa" stroke="currentColor" stroke-width="2.4"/><path d="m6 20 12-9 10 3L42 3m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  home:'<svg class="app-icon-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="m4 22 20-17 20 17v19a3 3 0 0 1-3 3H29V29H19v15H7a3 3 0 0 1-3-3Z" fill="#c9f4ed" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round"/><path d="M19 44V29h10v15" fill="#16b9ad" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="m10 18 14-12 14 12" fill="none" stroke="#16b9ad" stroke-width="2.4" stroke-linecap="round"/></svg>',
@@ -128,12 +129,12 @@ function comparisonWorkouts(programId){
 function comparisonProgramOptions(selected=''){
  return `<option value="">Program seçin</option>${(state.programs||[]).map(p=>`<option value="${esc(p.id)}" ${String(p.id)===String(selected)?'selected':''}>${esc(p.name)}</option>`).join('')}`;
 }
-function comparisonDateOptions(programId,selected=''){
- const dates=comparisonWorkouts(programId);
+function comparisonDateOptions(programId,selected='',excludedDate=''){
+ const dates=comparisonWorkouts(programId).filter(x=>!excludedDate||x.date!==excludedDate);
  return `<option value="">Tarih seçin</option>${dates.map(x=>`<option value="${esc(x.date)}" ${x.date===selected?'selected':''}>${date(x.date)}</option>`).join('')}`;
 }
 function comparisonSideHtml(side){
- return `<div class="program-compare-side"><div class="program-compare-side-title"><span class="compare-calendar-icon" aria-hidden="true">▦</span>${side==='a'?'1. Antrenman':'2. Antrenman'}</div><label for="compareProgram${side}"><span aria-hidden="true">◆</span> Program</label><select id="compareProgram${side}">${comparisonProgramOptions()}</select><label for="compareDate${side}"><span aria-hidden="true">▦</span> Tarih</label><select id="compareDate${side}" disabled><option value="">Önce program seçin</option></select></div>`;
+ return `<div class="program-compare-side"><div class="program-compare-side-title"><span class="compare-workout-icon">${appIcon('workout')}</span>${side==='a'?'1. Antrenman':'2. Antrenman'}</div><label for="compareProgram${side}"><span class="compare-field-icon">${appIcon('programs')}</span> Program</label><select id="compareProgram${side}">${comparisonProgramOptions()}</select><label for="compareDate${side}"><span class="compare-field-icon">${appIcon('calendar')}</span> Tarih</label><select id="compareDate${side}" disabled><option value="">Önce program seçin</option></select></div>`;
 }
 function comparisonExerciseSummary(exercise){
  const rows=Array.isArray(exercise?.sets)?exercise.sets:[];
@@ -165,26 +166,36 @@ function comparisonResultHtml(workoutA,workoutB,programNameA,programNameB){
  };
  const rows=keys.map(k=>{
   const a=mapA.get(k),b=mapB.get(k),sa=a?comparisonExerciseSummary(a):null,sb=b?comparisonExerciseSummary(b):null;
-  return `<tr><th scope="row">${esc(a?.name||b?.name||'Hareket')}</th><td>${setLines(a)}</td><td>${setLines(b)}</td><td class="compare-delta">${comparisonChange(sa,sb)}</td></tr>`;
+  return `<tr class="compare-exercise-row"><th scope="row">${esc(a?.name||b?.name||'Hareket')}</th><td>${setLines(a)}</td><td>${setLines(b)}</td></tr><tr class="compare-delta-row"><td colspan="3"><div class="compare-delta">${comparisonChange(sa,sb)}</div></td></tr>`;
  }).join('');
  const nameA=programNameA||workoutA.name||'Program';
  const nameB=programNameB||workoutB.name||'Program';
- return `<div class="program-compare-result"><h3>${appIcon('progress')} Program Karşılaştırması</h3><div class="program-compare-programs"><span><b>1. Program:</b> ${esc(nameA)} <small>(${date(workoutA.date)})</small></span><i aria-hidden="true">|</i><span><b>2. Program:</b> ${esc(nameB)} <small>(${date(workoutB.date)})</small></span></div><div class="program-compare-table-wrap"><table class="program-compare-table"><colgroup><col class="compare-col-exercise"><col class="compare-col-date"><col class="compare-col-date"><col class="compare-col-change"></colgroup><thead><tr><th>Hareket</th><th>${date(workoutA.date)}</th><th>${date(workoutB.date)}</th><th>Değişim</th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="compare-empty">Bu antrenmanlarda hareket kaydı yok.</td></tr>'}</tbody></table></div></div>`;
+ return `<div class="program-compare-result"><h3>${appIcon('progress')} Program Karşılaştırması</h3><div class="program-compare-programs"><span><b>1. Program:</b> ${esc(nameA)} <small>(${date(workoutA.date)})</small></span><i aria-hidden="true">|</i><span><b>2. Program:</b> ${esc(nameB)} <small>(${date(workoutB.date)})</small></span></div><div class="program-compare-table-wrap"><table class="program-compare-table"><colgroup><col class="compare-col-exercise"><col class="compare-col-date"><col class="compare-col-date"></colgroup><thead><tr><th>Hareket</th><th>${appIcon('calendar')} ${date(workoutA.date)}</th><th>${appIcon('calendar')} ${date(workoutB.date)}</th></tr></thead><tbody>${rows||'<tr><td colspan="3" class="compare-empty">Bu antrenmanlarda hareket kaydı yok.</td></tr>'}</tbody></table></div></div>`;
 }
 function bindProgramComparison(){
  const programA=$('#comparePrograma'),programB=$('#compareProgramb'),dateA=$('#compareDatea'),dateB=$('#compareDateb'),button=$('#compareWorkoutsButton'),result=$('#compareWorkoutsResult');
  if(!programA||!programB||!dateA||!dateB||!button||!result)return;
- const refresh=(side)=>{const program=side==='a'?programA:programB,select=side==='a'?dateA:dateB;select.innerHTML=comparisonDateOptions(program.value);select.disabled=!program.value;};
- programA.onchange=()=>refresh('a');programB.onchange=()=>refresh('b');
+ const refresh=(side)=>{
+  const program=side==='a'?programA:programB,select=side==='a'?dateA:dateB,other=side==='a'?dateB:dateA;
+  const previous=select.value;
+  select.innerHTML=comparisonDateOptions(program.value,previous,other.value);
+  select.disabled=!program.value;
+  if(previous&&!Array.from(select.options).some(o=>o.value===previous))select.value='';
+ };
+ const refreshBoth=()=>{refresh('a');refresh('b')};
+ programA.onchange=()=>refreshBoth();programB.onchange=()=>refreshBoth();
+ dateA.onchange=()=>refresh('b');dateB.onchange=()=>refresh('a');
  button.onclick=()=>{
+  if(dateA.value&&dateB.value&&dateA.value===dateB.value){result.innerHTML='<div class="empty">Karşılaştırmak için farklı tarihler seçmelisin.</div>';return;}
   const a=comparisonWorkouts(programA.value).find(x=>x.date===dateA.value)?.workout;
   const b=comparisonWorkouts(programB.value).find(x=>x.date===dateB.value)?.workout;
-  if(!a||!b){result.innerHTML='<div class="empty">Lütfen iki tarafta da program ve tarih seç.</div>';return;}
+  if(!a||!b){result.innerHTML='<div class="empty">Lütfen iki tarafta da program ve farklı tarihler seç.</div>';return;}
   const nameA=state.programs.find(p=>String(p.id)===String(programA.value))?.name||a.name||'Program';
   const nameB=state.programs.find(p=>String(p.id)===String(programB.value))?.name||b.name||'Program';
   result.innerHTML=comparisonResultHtml(a,b,nameA,nameB);
  };
 }
+
 function progress(){
  const workouts=Array.isArray(state.workouts)?state.workouts:[];
  const weights=Array.isArray(state.weights)?state.weights:[];
