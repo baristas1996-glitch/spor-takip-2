@@ -2946,3 +2946,135 @@ body.modal-page-locked{position:fixed!important;left:0!important;right:0!importa
  .program-compare-card .program-compare-table .compare-delta{gap:3px;font-size:8px}
  .program-compare-card .program-compare-table .compare-change-set{padding:3px 5px}
 }
+
+
+/* ===== Spor Takip 2.0 | Monokrom füme-mavi tema =====
+   Yalnızca renk katmanı güncellendi. Yerleşim, tipografi, ikon şekilleri ve işlevler korunur. */
+:root{
+  color-scheme:dark;
+  --navy:#1A232E;
+  --navy2:#202B36;
+  --teal:#2F3E4C;
+  --teal2:#344655;
+  --ink:#E6EBF0;
+  --muted:#A3B1BF;
+  --line:#2B3946;
+  --paper:#1A232E;
+  --white:#202B36;
+  --soft:#263441;
+  --shadow:0 5px 18px rgba(0,0,0,.18);
+}
+html,body{background:#1A232E!important;color:#E6EBF0!important}
+.workspace{background:#1A232E!important}
+.topbar{background:#202B36!important;border-color:#2B3946!important;box-shadow:0 2px 12px rgba(0,0,0,.16)!important}
+.mobile-brand,.top-page-title{color:#E6EBF0!important}
+.mobile-brand span,.mobile-brand b{color:#A3B1BF!important}
+.sidebar{background:linear-gradient(180deg,#18212B 0%,#202B36 65%,#1A232E 100%)!important;color:#E6EBF0!important;box-shadow:6px 0 26px rgba(0,0,0,.22)!important}
+.sidebar:before{opacity:.16!important}
+.sidebar-brand,.sidebar-cloud,.sidebar-user{border-color:#2B3946!important}
+.sidebar-brand strong span,.cloud-symbol,.sidebar-cloud small,.user-gear{color:#A3B1BF!important}
+.sidebar-brand small,.sidebar-cloud,.sidebar-user{color:#C3CCD5!important}
+.brand-symbol,.avatar{background:#344655!important;color:#E6EBF0!important}
+.sidebar nav button{background:#263441!important;border-color:#2B3946!important;color:#D7DEE5!important}
+.sidebar nav button:hover{background:#2F3E4C!important}
+.sidebar nav button.active{background:#344655!important;border-color:#526474!important;box-shadow:inset 0 0 0 1px rgba(230,235,240,.05)!important;color:#fff!important}
+.nav-icon{color:#C5D0DA!important}
+.cloud-pill{background:#263441!important;border-color:#344655!important;color:#E6EBF0!important;box-shadow:none!important}
+.cloud-indicator,.cloud-indicator.online{color:#A3B1BF!important}
+.account-button{background:#344655!important;color:#F3F6F8!important;box-shadow:none!important}
+.page-heading h1,.top-page-title,.card h2,.stat strong,.weight-current strong,.top-page-title{color:#E6EBF0!important}
+.page-heading .sub,.muted,small,.hint,.stat small,.stat em,.section-toolbar p,.program-info small,.program-info p,.field label,.last-exercise-summary,.table-head,.history-date,.history-movement span,.weight-current span,.app-footer{color:#A3B1BF!important}
+.page-icon,.round-icon,.stat-icon,.program-mark{background:#263441!important;color:#C5D0DA!important}
+.card,.history-table-card,.modal,.settings-menu,.settings-content .card{
+  background:#202B36!important;border-color:#2B3946!important;color:#E6EBF0!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.16)!important
+}
+.quick-card{background:#202B36!important}
+.home-notice{background:#263441!important;border-color:#344655!important;color:#D5DEE6!important}
+.home-notice.success{background:#263441!important;border-color:#3A514D!important;color:#C8D8D2!important}
+.home-notice.error{background:#33272B!important;border-color:#594047!important;color:#E4C6CC!important}
+.recent-workout,.library-exercise,.item,.history-entry,.setting-line{border-color:#2B3946!important}
+.icon-button{background:#263441!important;border-color:#344655!important;color:#D0D9E1!important}
+button:not(.secondary):not(.danger):not(.icon-button):not(.account-button):not(.sidebar-user){
+  background:#344655!important;border-color:#526474!important;color:#F2F5F7!important;box-shadow:none!important
+}
+button:hover{filter:brightness(1.1)}
+.secondary{background:#263441!important;border-color:#3A4B5A!important;color:#DCE4EB!important;box-shadow:none!important}
+.danger{background:#33272B!important;border-color:#594047!important;color:#E4C6CC!important}
+input,select,textarea{background:#263441!important;border-color:#3A4B5A!important;color:#E6EBF0!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#A3B1BF!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #526474!important;border-color:#718292!important}
+.metric-switch{background:#263441!important}
+.metric-switch button{color:#A3B1BF!important}
+.metric-switch button.active{background:#344655!important;color:#fff!important}
+.settings-menu-item{color:#B8C3CD!important}
+.settings-menu-item.active{background:#344655!important;color:#F2F5F7!important}
+.setting-pill,.cloud-state,.cloud-state.online{background:#344655!important;color:#E6EBF0!important}
+.cloud-state:not(.online){background:#263441!important;color:#A3B1BF!important}
+.status-dot.online{background:#A3B1BF!important;box-shadow:0 0 0 4px rgba(163,177,191,.14)!important}
+.chart-wrap{background:#202B36!important;border-color:#2B3946!important}
+.grid-line{stroke:#3A4B5A!important;opacity:1!important}
+.axis-label,.axis-title,.date-label{fill:#A3B1BF!important}
+.weight-line,.rep-line,.kg-line{stroke:#A3B1BF!important}
+.weight-dot,.rep-dot,.kg-dot{fill:#A3B1BF!important;stroke:#A3B1BF!important}
+.point-label{fill:#E6EBF0!important;stroke:#202B36!important}
+.home-mini-calendar,.home-latest,.home-workout-controls{background:#202B36!important}
+.home-mini-day,.home-calendar-open-icon{background:#263441!important;color:#D5DEE6!important;border-color:#344655!important}
+.home-mini-day.selected,.home-mini-day.has-workout{background:#344655!important;color:#fff!important}
+.home-latest-stats>i,.home-workout-divider,.control-divider{background:#3A4B5A!important}
+.home-latest-label,.home-metric-copy small,.home-workout-field label{color:#A3B1BF!important}
+.home-metric-copy strong,.home-latest-stats b{color:#E6EBF0!important}
+.home-section-icon,.home-metric-icon,.home-workout-icon,.home-inline-icon,.control-icon{color:#B8C5D0!important}
+.home-latest,.home-workout-controls{border-color:#2B3946!important}
+.train-page>[data-ex]{border-left-color:#526474!important}
+.train-page>.card:first-of-type,.train-page .train-controls{background:#202B36!important}
+.train-page .train-controls,.control-divider{border-color:#2B3946!important}
+.control-body label,.train-toolbar h2,.train-page>[data-ex]>.row b{color:#E6EBF0!important}
+.set span,.tag{color:#B8C3CD!important}
+.last-sets>div,.machine-settings-display{background:#263441!important;color:#C5D0DA!important}
+.history-detail,.history-movement{color:#D5DEE6!important}
+.table-head{border-color:#2B3946!important}
+.program-row,.program-info,.program-info b{color:#E6EBF0!important}
+.program-row{background:#202B36!important}
+.program-list .program-row{border-color:#2B3946!important}
+.exercise-card,.exercise-card .exercise-info,.exercise-card b{color:#E6EBF0!important}
+.exercise-card .exercise-category-label{color:#C5D0DA!important}
+.backdrop{background:rgba(4,8,12,.78)!important}
+.modal{background:#202B36!important;color:#E6EBF0!important}
+.modal h2,.modal label{color:#E6EBF0!important}
+.modal .account-status{color:#A3B1BF!important}
+.toast{background:#344655!important;color:#F2F5F7!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important}
+.mobile-tabs{background:rgba(26,35,46,.98)!important;border-color:#2B3946!important;box-shadow:0 -5px 22px rgba(0,0,0,.25)!important}
+.mobile-tabs button{color:#A3B1BF!important}
+.mobile-tabs button.active{background:#344655!important;color:#fff!important}
+.mobile-tabs button small{color:inherit!important}
+/* Gelişim ve program karşılaştırma alanları */
+.program-compare-card .program-compare-result{background:#202B36!important;border-color:#2B3946!important;box-shadow:0 5px 18px rgba(0,0,0,.18)!important}
+.program-compare-card .program-compare-result>h3{background:#263441!important;color:#E6EBF0!important}
+.program-compare-card .program-compare-programs{background:#2F3E4C!important;color:#F0F3F6!important;box-shadow:none!important}
+.program-compare-card .program-compare-programs small,.program-compare-card .program-compare-programs i{color:#C5D0DA!important}
+.program-compare-card .program-compare-table{color:#E6EBF0!important}
+.program-compare-card .program-compare-table thead th{background:#263441!important;color:#E6EBF0!important}
+.program-compare-card .program-compare-table thead th:first-child{background:#202B36!important;color:#E6EBF0!important}
+.program-compare-card .program-compare-table tbody.compare-exercise-card th,
+.program-compare-card .program-compare-table tbody.compare-exercise-card td{background:#202B36!important;border-color:#2B3946!important;color:#E6EBF0!important}
+.program-compare-card .program-compare-table .compare-set-line{background:#263441!important;border-color:#344655!important;box-shadow:none!important}
+.program-compare-card .program-compare-table .compare-set-line span{color:#D5DEE6!important}
+.program-compare-card .program-compare-table .compare-set-number{background:#344655!important;color:#E6EBF0!important}
+.program-compare-card .program-compare-table tbody.compare-exercise-card tr.compare-delta-row td{background:#263441!important;border-color:#2B3946!important}
+.program-compare-card .program-compare-table .compare-change-set{background:#2F3E4C!important;border-color:#526474!important;color:#D5DEE6!important}
+.program-compare-card .program-compare-table .compare-change-set b{color:inherit!important}
+.program-compare-card .program-compare-table .compare-change-set.has-increase{background:#293B38!important;border-color:#405B52!important;color:#BBD4C8!important}
+.program-compare-card .program-compare-table .compare-change-set.has-decrease{background:#3B2D32!important;border-color:#62434B!important;color:#E0BFC5!important}
+.program-compare-card .program-compare-table .compare-change-set.has-mixed{background:#2F3E4C!important;border-color:#526474!important;color:#D5DEE6!important}
+.program-compare-card .program-compare-table .compare-change-set.no-change{background:#263441!important;border-color:#344655!important;color:#A3B1BF!important}
+.program-compare-card .program-compare-table .compare-change-set .compare-up{color:#BBD4C8!important}
+.program-compare-card .program-compare-table .compare-change-set .compare-down{color:#E0BFC5!important}
+.program-compare-card .program-compare-table .compare-change-set .compare-neutral{color:#A3B1BF!important}
+/* Uygulama içindeki SVG ikonlarının çizgi ve dolgu renkleri; şekiller korunur */
+.app-icon-svg{color:#B8C5D0!important}
+.app-icon-svg [fill]:not([fill="none"]){fill:#344655!important}
+.app-icon-svg [stroke]:not([stroke="none"]){stroke:#A3B1BF!important}
+.app-icon-svg defs stop:first-child{stop-color:#A3B1BF!important}
+.app-icon-svg defs stop:last-child{stop-color:#344655!important}
+
