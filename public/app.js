@@ -52,16 +52,46 @@ function workoutEndSummaryHtml(w){
  const validSets=(w.exercises||[]).reduce((n,e)=>n+(e.sets||[]).filter(s=>(+s.reps||0)>0||(+s.kg||0)>0).length,0);
  const fullSets=(w.exercises||[]).reduce((n,e)=>n+(e.sets||[]).filter(s=>(+s.reps||0)>0&&(+s.kg||0)>0).length,0);
  const exCount=(w.exercises||[]).filter(e=>(e.sets||[]).some(s=>(+s.reps||0)>0||(+s.kg||0)>0)).length;
- const prev=[...state.workouts].filter(x=>x.id!==w.id&&(w.programId?x.programId===w.programId:x.name===w.name)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(Number(b.finishedAt)||0)-(Number(a.finishedAt)||0))[0];
+ const sameProgram=x=>x.id!==w.id&&(w.programId?x.programId===w.programId:x.name===w.name);
+ const prev=[...state.workouts].filter(sameProgram).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(Number(b.finishedAt)||0)-(Number(a.finishedAt)||0))[0];
  const currentVol=volume(w),prevVol=prev?volume(prev):null;
- let trend=prev&&prevVol>0?`${currentVol>prevVol?'▲':currentVol<prevVol?'▼':'＝'} ${Math.round(Math.abs(currentVol-prevVol)/prevVol*100)}% ${currentVol>prevVol?'artış':currentVol<prevVol?'azalış':'değişim yok'} (önceki aynı program)`:'';
+ const pct=(cur,old)=>old>0?Math.round((cur-old)/old*100):null;
+ const fmtPct=n=>n===null?'':`${n>0?'+':''}${n}%`;
+ const trend=prev&&prevVol>0?`${currentVol>prevVol?'▲':currentVol<prevVol?'▼':'＝'} ${fmtPct(pct(currentVol,prevVol))} hacim (önceki aynı program)`:'';
  const tips=[];
- if(fullSets<validSets)tips.push('Bazı setlerde tekrar veya ağırlık bilgisi eksik. Daha sağlıklı karşılaştırma için setleri eksiksiz kaydet.');
- if(prev&&currentVol<prevVol)tips.push('Hacim önceki aynı program antrenmanından düşük. Bu tek başına gerileme anlamına gelmez; yorgunluk ve toparlanmayı da dikkate al.');
- if(!prev)tips.push('İlk kayıt olduğu için önceki antrenmanla karşılaştırma yapılamıyor. Sonraki kayıtlarla kişisel trendin oluşacak.');
- tips.push('Hedef tekrar aralığının üst sınırını iyi teknikle, art arda antrenmanlarda tamamlayabiliyorsan ağırlığı küçük bir adımla artırmayı değerlendirebilirsin; her seti tükenişe götürmek şart değil.');
- const exRows=(w.exercises||[]).filter(e=>(e.sets||[]).some(s=>(+s.reps||0)>0||(+s.kg||0)>0)).map(e=>{const count=(e.sets||[]).filter(s=>(+s.reps||0)>0||(+s.kg||0)>0).length;const vol=(e.sets||[]).reduce((n,s)=>n+(+s.reps||0)*(+s.kg||0),0);return `<div class="end-summary-ex"><b>${esc(e.name)}</b><span>${count} set</span><span>${Math.round(vol).toLocaleString('tr-TR')} kg hacim</span></div>`}).join('');
- return `<div class="end-summary"><div class="end-summary-head"><div class="end-summary-mark">✓</div><h2>Antrenman gün sonu özeti</h2><p>${esc(w.name||'Antrenman')} · ${date(w.date)}</p></div><div class="end-summary-stats"><div><small>Süre</small><b>${workoutDurationText(w)}</b></div><div><small>Hareket</small><b>${exCount}</b></div><div><small>Set</small><b>${validSets}</b></div><div><small>Toplam hacim</small><b>${Math.round(currentVol).toLocaleString('tr-TR')} kg</b></div></div>${trend?`<div class="end-summary-trend"><b>Önceki kayıtla:</b> ${trend}</div>`:''}<h3>Hareket özeti</h3>${exRows||'<p>Kaydedilen set verisi bulunamadı.</p>'}<h3>İlerleme önerileri</h3><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="end-summary-note">Öneriler genel egzersiz araştırmalarına dayanır; kişisel sağlık durumunu ve hareket tekniğini gözet.</p><button class="wide" id="endSummaryClose">Tamam</button></div>`;
+ if(!prev)tips.push('Bu program için karşılaştırılabilir önceki kayıt bulunamadı. Bir sonraki aynı program antrenmanında set, tekrar ve ağırlık değişimleri hesaplanacak.');
+ else if(fullSets<validSets)tips.push('Bazı setlerde tekrar veya ağırlık eksik. Bu setlerin gelişim oranı güvenilir biçimde hesaplanamadı.');
+ const normName=n=>String(n||'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
+ const exerciseRows=(w.exercises||[]).filter(e=>(e.sets||[]).some(s=>(+s.reps||0)>0||(+s.kg||0)>0)).map(e=>{
+   const currentSets=(e.sets||[]).filter(s=>(+s.reps||0)>0||(+s.kg||0)>0);
+   const oldEx=prev?.exercises?.find(x=>normName(x.name)===normName(e.name));
+   const oldSets=(oldEx?.sets||[]).filter(s=>(+s.reps||0)>0||(+s.kg||0)>0);
+   const curVol=currentSets.reduce((n,s)=>n+(+s.reps||0)*(+s.kg||0),0);
+   const oldVol=oldSets.reduce((n,s)=>n+(+s.reps||0)*(+s.kg||0),0);
+   const volChange=oldEx&&oldVol>0?pct(curVol,oldVol):null;
+   const details=currentSets.map((s,i)=>{
+     const old=oldSets[i];
+     if(!old)return `<div class="end-summary-set"><b>Set ${i+1}</b><span>${(+s.kg||0)} kg × ${(+s.reps||0)} tekrar</span><em class="neutral">Önceki set yok</em></div>`;
+     const kgChange=pct(+s.kg||0,+old.kg||0),repChange=pct(+s.reps||0,+old.reps||0);
+     const kgText=(+old.kg||0)!==(+s.kg||0)?`Ağırlık ${old.kg||0} → ${s.kg||0} kg (${fmtPct(kgChange)})`:`Ağırlık ${s.kg||0} kg (sabit)`;
+     const repText=(+old.reps||0)!==(+s.reps||0)?`Tekrar ${old.reps||0} → ${s.reps||0} (${fmtPct(repChange)})`:`Tekrar ${s.reps||0} (sabit)`;
+     const classes=(kgChange>0||repChange>0)?'positive':(kgChange<0||repChange<0)?'negative':'neutral';
+     return `<div class="end-summary-set"><b>Set ${i+1}</b><span>${kgText}; ${repText}</span><em class="${classes}">${classes==='positive'?'İlerleme':classes==='negative'?'Düşüş':'Değişmedi'}</em></div>`;
+   }).join('');
+   let tip='';
+   if(prev&&oldEx){
+     const repGains=currentSets.reduce((n,s,i)=>n+((+s.reps||0)>(+oldSets[i]?.reps||0)?1:0),0);
+     const kgGains=currentSets.reduce((n,s,i)=>n+((+s.kg||0)>(+oldSets[i]?.kg||0)?1:0),0);
+     const declines=currentSets.reduce((n,s,i)=>n+((+s.reps||0)<(+oldSets[i]?.reps||0)||(+s.kg||0)<(+oldSets[i]?.kg||0)?1:0),0);
+     if(kgGains>0)tip=`${e.name}: ${kgGains} sette ağırlık artışı var. Formu koruyup bu yükte tekrar kalitesini izle.`;
+     else if(repGains>0)tip=`${e.name}: ${repGains} sette tekrar artışı var. Mevcut ağırlıkla bu tekrarları tutarlı hale getir; hedef aralığının üst ucuna ulaştıysan küçük yük artışını değerlendir.`;
+     else if(declines>0)tip=`${e.name}: ${declines} sette performans düşüşü görünüyor. Tek bir seans üzerinden karar verme; sonraki kayıtta trendi kontrol et.`;
+     else tip=`${e.name}: setlerde ağırlık ve tekrarlar önceki kayıtla aynı. İlerleme için teknik ve tekrar kalitesini koruyarak takip et.`;
+   }
+   return `<div class="end-summary-exercise"><div class="end-summary-ex"><b>${esc(e.name)}</b><span>${currentSets.length} set · ${Math.round(curVol).toLocaleString('tr-TR')} kg hacim${volChange!==null?` · ${fmtPct(volChange)} hacim`:''}</span></div>${details}${tip?`<p class="end-summary-personal-tip">${esc(tip)}</p>`:''}</div>`;
+ }).join('');
+ const summaryTitle=prev?'Önceki aynı program antrenmanıyla karşılaştırma':'Hareket özeti';
+ return `<div class="end-summary"><div class="end-summary-head"><div class="end-summary-mark">✓</div><h2>Antrenman gün sonu özeti</h2><p>${esc(w.name||'Antrenman')} · ${date(w.date)}</p></div><div class="end-summary-stats"><div><small>Süre</small><b>${workoutDurationText(w)}</b></div><div><small>Hareket</small><b>${exCount}</b></div><div><small>Set</small><b>${validSets}</b></div><div><small>Toplam hacim</small><b>${Math.round(currentVol).toLocaleString('tr-TR')} kg</b></div></div>${trend?`<div class="end-summary-trend"><b>Önceki kayıtla:</b> ${trend}</div>`:''}<h3>${summaryTitle}</h3>${exerciseRows||'<p>Kaydedilen set verisi bulunamadı.</p>'}${tips.length?`<h3>Veriye dayalı notlar</h3><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<p class="end-summary-note">Değişim oranları aynı programın önceki kaydıyla set/set kıyaslanır. Öneriler kayıtlı verilere dayanır; teknik, yorgunluk ve toparlanma durumunu da gözet.</p><button class="wide" id="endSummaryClose">Tamam</button></div>`;
 }
 
 function page(t,s='',icon='✦',cls=''){return `<section class="page ${cls}"><div class="page-heading"><span class="page-icon">${icon}</span><div><h1>${t}</h1><p class="sub">${s}</p></div></div>`}
