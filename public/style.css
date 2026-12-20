@@ -2966,15 +2966,3 @@ body.modal-page-locked{position:fixed!important;left:0!important;right:0!importa
 .end-summary li{margin:8px 0;font-size:13px;line-height:1.45}
 .end-summary-note{font-size:11px;color:var(--muted);line-height:1.45;margin:12px 0}
 @media(max-width:420px){.end-summary-ex{flex-wrap:wrap}.end-summary-ex b{flex-basis:100%}.end-summary-stats b{font-size:16px}}
-
-/* Data-driven end-of-workout comparisons */
-.end-summary-exercise{border-bottom:1px solid var(--line);padding:3px 0 9px;margin-bottom:7px}
-.end-summary-exercise .end-summary-ex{border:0;margin:0;padding:8px 0}
-.end-summary-set{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:6px 9px;margin:4px 0;border-radius:9px;background:var(--paper);font-size:12px}
-.end-summary-set b{min-width:42px;color:var(--ink)}
-.end-summary-set span{flex:1;color:var(--muted);line-height:1.4}
-.end-summary-set em{font-style:normal;font-size:11px;font-weight:700;white-space:nowrap}
-.end-summary-set .positive{color:#07884e}
-.end-summary-set .negative{color:#c43e4c}
-.end-summary-set .neutral{color:var(--muted)}
-.end-summary-personal-tip{font-size:12px;line-height:1.45;color:var(--ink);margin:7px 2px 3px;padding:8px 10px;background:var(--soft);border-radius:9px}
